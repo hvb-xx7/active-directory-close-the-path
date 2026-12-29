@@ -1,0 +1,88 @@
+78000 different events loaded
+
+OK   p01-shared-local-admin / builtin-admin-used-over-network.yml - 6 events
+        2 DE_suspicious_remote_eventlog_svc_access_5145.evtx
+        2 LM_ScheduledTask_ATSVC_target_host.evtx
+        1 remote_pwd_reset_rpc_mimikatz_postzerologon_target_DC.evtx
+        1 LM_WMI_4624_4688_TargetHost.evtx
+OK   p01-shared-local-admin / local-admins-allowed-remotely.yml - 1 events
+        1 83314318-052a-4c90-a1ad-660ece38d276.evtx
+OK   p02-users-are-local-admins / member-added-to-local-administrators.yml - 5 events
+        2 Network_Service_Guest_added_to_admins_4732.evtx
+        1 ID4732-4733-Quick added-removed user from local group.evtx
+        1 ID472, 4728 Hidden user creation.evtx
+        1 many-events-security.evtx
+OK   p04-weak-service-accounts / service-ticket-with-rc4.yml - 2 events
+        1 ID4769-Kerberoast ticket with low encryption.evtx
+        1 T1558.003_StealOrForgeKerberosTicketsKerberoasting_Security.evtx
+OK   p04-weak-service-accounts / spn-added-to-user-account.yml - 2 events
+        2 ID4738,5136-SPN set on user account.evtx
+OK   p05-admins-on-ordinary-pcs / tier0-admin-logon-outside-tier0.yml - 1 events
+        1 DE_RDP_Tunnel_5156.evtx
+OK   p05-admins-on-ordinary-pcs / wdigest-password-storage-enabled.yml - 1 events
+        1 ID1-12-13-Wdigest authentication activation.evtx
+OK   p06-passwords-in-files / search-for-policy-passwords.yml - 1 events
+        1 91a2c315-9ee6-4052-a853-6f6a8238f90d.evtx
+OK   p07-too-many-domain-admins / member-added-to-powerful-group.yml - 7 events
+        3 ID4728-4756-Member added to sensitive domain groups.evtx
+        2 ID4756-Exchange critical group change (DCsync).evtx
+        1 ID4732-4733-Quick added-removed user from local group.evtx
+        1 ID4732-DNSadmin new member added.evtx
+OK   p08-forgotten-permissions / sensitive-permissions-changed.yml - 13 events
+        9 DACL_DCSync_Right_Powerview_ Add-DomainObjectAcl.evtx
+        1 privexchange_dirkjan.evtx
+        1 ID5136-AdminSDholder permissions changed.evtx
+        1 ID5136-Permission change on top root AD (DCsync).evtx
+        1 ID5136-Permissions changed on a GPO.evtx
+OK   p09-certificate-service / certificate-not-linked-to-account.yml - 1 events
+        1 ID 39 KDC - ADCS ESC 1 auth request.evtx
+OK   p09-certificate-service / certificate-requested-with-chosen-name.yml - 2 events
+        2 ID 4886-4887 - ADCS ESC 1.evtx
+OK   p10-domain-controllers / dsrm-password-changed.yml - 2 events
+        1 4794_DSRM_password_change_t1098.evtx
+        1 ID4794-4688-DSRM password set with NTDSutil.evtx
+OK   p11-backups / backups-deleted.yml - 7 events
+        4 PanacheSysmon_vs_AtomicRedTeam01.evtx
+        1 ID4688-Delete VSS backup (WMI).evtx
+        1 ID4688-Delete Window backup (webadmin).evtx
+        1 639c9081-f482-47d3-a0bd-ddee3d4ecd76.evtx
+OK   p11-backups / domain-database-copied.yml - 3 events
+        2 ID4688-IFM created.evtx
+        1 PanacheSysmon_vs_AtomicRedTeam01.evtx
+OK   p12-logs-and-recovery-plan / audit-policy-reduced.yml - 30 events
+        30 ID4719-Audit policy deactivation.evtx
+OK   p12-logs-and-recovery-plan / security-log-cleared.yml - 69 events
+        1 DE_RDP_Tunnel_5156.evtx
+        1 ACL_ForcePwd_SPNAdd_User_Computer_Accounts.evtx
+        1 CA_chrome_firefox_opera_4663.evtx
+        1 Zerologon_VoidSec_CVE-2020-1472_4626_LT3_Anonym_follwedby_4742_DC_Anony_DC.evtx
+        1 kerberos_pwd_spray_4771.evtx
+        1 remote_pwd_reset_rpc_mimikatz_postzerologon_target_DC.evtx
+OK   p13-common-passwords / kerberos-password-spraying.yml - 70 events -> correlation fired 2 time(s), up to 48 accounts
+        48 ID4768-4771-Kerberos brutforce with non existing users.evtx
+        22 ID4768-4771-Kerberos user enumeration (Kerbrute).evtx
+OK   p14-preauth-switched-off / preauthentication-disabled-on-account.yml - 1 events
+        1 ID4738-Do not require Kerberos preauthentication.evtx
+OK   p14-preauth-switched-off / ticket-without-preauthentication.yml - 5 events
+        2 ID4768-4771-Kerberos user enumeration (Kerbrute).evtx
+        1 ID4768-4771-Kerberos brutforce with non existing users.evtx
+        1 ID4768-Kerberos AS-REP Roasting.evtx
+        1 T1558.004_StealOrForgeKerberosTicketsAS-REP-Roasting_Security.evtx
+OK   p15-anyone-can-add-computers / computer-created-with-user-quota.yml - 1 events
+        1 ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx
+OK   p16-delegation / delegation-settings-changed.yml - 15 events
+        8 ID4742,5136-Enable Trust this computer for delegation (to specified service, Kerberos only).evtx
+        6 ID4742,5136-Enable Trust this computer for delegation (to specified service, any protocol).evtx
+        1 ID5136-Computer account set for RBCD delegation.evtx
+OK   p16-delegation / unconstrained-delegation-enabled.yml - 1 events
+        1 ID4742,5136-Enable Trust this computer for delegation (to any service, Kerberos only).evtx
+OK   p17-right-to-copy-passwords / passwords-copied-by-non-dc.yml - 5 events
+        3 ID4662-DCsync attack using Mimikatz.evtx
+        2 CA_DCSync_4662.evtx
+OK   p18-links-to-other-domains / new-trust-created.yml - 1 events
+        1 ID 4865 4706 - trust added.evtx
+OK   p18-links-to-other-domains / old-identity-added-to-account.yml - 1 events
+        1 4765_sidhistory_add_t1178.evtx
+OK   p18-links-to-other-domains / sql-command-shell-changed.yml - 3 events
+        2 DE_xp_cmdshell_enabled_MSSQL_EID_15457.evtx
+        1 ID15457-SQL Server CMDshell enabled.evtx
