@@ -1,0 +1,23 @@
+title: Security Log Cleared
+id: e3c7a7f5-fc34-5fd2-ae0e-2678c663bc65
+status: test
+description: |
+  The Security log of a machine was emptied. There is almost never a good reason to do this in production.
+  Data: Event 1102 in the Security log.
+references:
+  - https://attack.mitre.org/techniques/T1685/005/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102
+date: 2026-12-29
+tags:
+  - attack.defense-impairment
+  - attack.t1685.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Preparation of a new server or of a test machine
+level: high

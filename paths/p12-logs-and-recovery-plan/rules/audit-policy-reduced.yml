@@ -1,0 +1,28 @@
+title: Audit Policy Reduced
+id: 0068d171-07e2-5f54-a7ba-fe160a9fe00d
+status: test
+description: |
+  Someone removed an audit setting. The machine will stop recording some events.
+  Data: Event 4719 (audit "Audit Policy Change").
+references:
+  - https://attack.mitre.org/techniques/T1685/001/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4719
+date: 2026-12-29
+tags:
+  - attack.defense-impairment
+  - attack.t1685.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4719
+    AuditPolicyChanges|contains:
+      - '%%8448'
+      - '%%8450'
+  filter_main_system:
+    SubjectUserSid: 'S-1-5-18'
+  condition: selection and not 1 of filter_main_*
+falsepositives:
+  - A planned change of the audit policy. Changes by Group Policy are made by SYSTEM and are not shown by this rule.
+level: high

@@ -1,0 +1,26 @@
+title: Kerberos Pre-Authentication Disabled On An Account
+id: d075ed3a-f049-55fb-bff2-52cac8ea7cb8
+status: test
+description: |
+  Someone switched off Kerberos pre-authentication on an account. This opens the path again.
+  Data: Event 4738 on domain controllers (audit "User Account Management").
+references:
+  - https://attack.mitre.org/techniques/T1558/004/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4738
+date: 2026-12-29
+tags:
+  - attack.persistence
+  - attack.credential-access
+  - attack.t1098
+  - attack.t1558.004
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4738
+    UserAccountControl|contains: '%%2096'
+  condition: selection
+falsepositives:
+  - An approved change for an old application
+level: high

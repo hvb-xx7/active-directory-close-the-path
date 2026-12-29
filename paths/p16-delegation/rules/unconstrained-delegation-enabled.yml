@@ -1,0 +1,25 @@
+title: Unconstrained Delegation Enabled On A Computer
+id: cc6c5b0f-62cf-5d57-af8d-83cb7f014560
+status: test
+description: |
+  A computer was allowed to act in the name of any user who connects to it.
+  Data: Event 4742 on domain controllers (audit "Computer Account Management").
+references:
+  - https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-unconstrained-kerberos
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4742
+date: 2026-12-29
+tags:
+  - attack.persistence
+  - attack.credential-access
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4742
+    UserAccountControl|contains: '%%2093'
+  condition: selection
+falsepositives:
+  - Promotion of a new domain controller
+level: high

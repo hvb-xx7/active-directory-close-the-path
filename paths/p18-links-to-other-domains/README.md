@@ -1,0 +1,64 @@
+# Path 18. Links to other domains and SQL servers are not controlled
+
+## What does the attacker want?
+
+He looks at what is connected. A trust with a partner or with an old company that was bought can bring him in through a weaker domain. A link between two SQL servers can do the same, because one server runs commands on the other with a stored account.
+
+ATT&CK: [T1482 Domain Trust Discovery](https://attack.mitre.org/techniques/T1482/), [T1134.005 SID-History Injection](https://attack.mitre.org/techniques/T1134/005/), [T1484.002 Trust Modification](https://attack.mitre.org/techniques/T1484/002/), [T1505.001 SQL Stored Procedures](https://attack.mitre.org/techniques/T1505/001/)
+
+## Am I exposed?
+
+List the trusts and their protections, the accounts that carry an old identity, and the links between SQL servers. The script only reads. It changes nothing.
+
+```powershell
+.\check.ps1
+```
+
+## How do I close it?
+
+1. Remove the trusts that nobody uses. Each one must have an owner on both sides.
+2. On external trusts, keep SID filtering on. It stops an account of the other domain from claiming to be one of your administrators.
+
+   ```powershell
+   netdom trust example.local /domain:partner.local /quarantine:yes
+   ```
+
+3. Use selective authentication, so that the partner can reach only the servers you choose.
+4. Remove SID History at the end of a migration.
+5. Remove unused SQL links. The others use an account with few rights, and never an administrator. Keep xp_cmdshell off.
+
+   ```powershell
+   EXEC sp_configure 'show advanced options', 1; RECONFIGURE;
+   EXEC sp_configure 'xp_cmdshell', 0; RECONFIGURE;
+   ```
+
+
+## What can break?
+
+SID filtering stops access that depends on SID History, so finish the migration first. A report or a nightly job may use a SQL link. To go back, use the same command with /quarantine:no, for a limited time.
+
+## How do I prove it?
+
+- Run the check again and compare with the signed list of trusts.
+- With an account of the partner domain, try to reach a server that is not allowed. It must be refused.
+
+## How do I see an attempt?
+
+Logs needed: Audit "Authentication Policy Change" and "User Account Management" on domain controllers. SQL Server writes event 15457 in the Application log.
+
+| Rule | Level | Events found in the test |
+| --- | --- | :-: |
+| [New Trust Created With Another Domain](rules/new-trust-created.yml) | high | 1 |
+| [SID History Added To An Account](rules/old-identity-added-to-account.yml) | high | 1 |
+| [SQL Server Command Shell Setting Changed](rules/sql-command-shell-changed.yml) | medium | 3 |
+
+**What you will not see:** The use of an existing link by an attacker who already controls the other side. The two domains of the same forest have no real border between them: the forest is the border.
+
+## Who decides?
+
+IT manager and database owners. Which partners can connect, for what and until when.
+
+## References
+
+- [Security considerations for trusts, Microsoft](https://technet.microsoft.com/library/cc755321.aspx)
+- [SID filtering on external trusts, Microsoft](https://technet.microsoft.com/library/cc794757.aspx)

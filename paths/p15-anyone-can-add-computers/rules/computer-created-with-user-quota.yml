@@ -1,0 +1,25 @@
+title: Computer Account Created With The Default User Quota
+id: 4cc69fd7-8553-5e82-b5c2-5622d85bd345
+status: test
+description: |
+  A computer account was created using the right that every domain user has by default, and not by a delegated team.
+  Once the quota is zero, this event should disappear.
+  Data: Event 4741 on domain controllers (audit "Computer Account Management").
+references:
+  - https://attack.mitre.org/techniques/T1136/002/
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/default-workstation-numbers-join-domain
+date: 2026-12-29
+tags:
+  - attack.persistence
+  - attack.t1136.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4741
+    PrivilegeList|contains: 'SeMachineAccountPrivilege'
+  condition: selection
+falsepositives:
+  - A support team that joins computers without a delegated permission
+level: medium

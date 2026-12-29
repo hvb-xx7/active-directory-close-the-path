@@ -1,0 +1,27 @@
+title: Remote Restriction Of Local Administrators Removed
+id: 15294724-521a-5048-8004-33c56e7ca60f
+status: test
+description: |
+  A setting was changed so that local administrator accounts can be used with full rights from another machine.
+  Windows limits this by default.
+  Data: Sysmon Event 13 (registry value set).
+references:
+  - https://attack.mitre.org/techniques/T1550/002/
+  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/user-account-control-and-remote-restriction
+date: 2026-12-29
+tags:
+  - attack.lateral-movement
+  - attack.persistence
+  - attack.t1112
+  - attack.t1550.002
+logsource:
+  product: windows
+  category: registry_set
+detection:
+  selection:
+    TargetObject|endswith: '\CurrentVersion\Policies\System\LocalAccountTokenFilterPolicy'
+    Details: 'DWORD (0x00000001)'
+  condition: selection
+falsepositives:
+  - Remote administration tools that ask for this setting during installation
+level: high

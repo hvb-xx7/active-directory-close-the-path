@@ -1,0 +1,24 @@
+title: SID History Added To An Account
+id: bca8d481-a135-5578-8c1a-83a56b778e9a
+status: test
+description: |
+  An account received a second identity. It can use the rights of this other account without being in its groups.
+  Data: Event 4765 on domain controllers (audit "User Account Management").
+references:
+  - https://attack.mitre.org/techniques/T1134/005/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4765
+date: 2026-12-29
+tags:
+  - attack.privilege-escalation
+  - attack.persistence
+  - attack.t1134.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4765
+  condition: selection
+falsepositives:
+  - A migration between domains, during its planned period
+level: high

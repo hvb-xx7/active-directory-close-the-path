@@ -1,0 +1,33 @@
+title: Backups Or Shadow Copies Deleted
+id: 5e622eea-daef-576a-90bf-6e6d1e360adf
+status: test
+description: |
+  A command deleted backups or shadow copies. Attackers do this just before encrypting the machines.
+  Data: Event 4688 with the command line, or Sysmon Event 1.
+references:
+  - https://attack.mitre.org/techniques/T1490/
+date: 2026-12-29
+tags:
+  - attack.impact
+  - attack.t1490
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_wbadmin:
+    CommandLine|contains|all:
+      - 'wbadmin'
+      - 'delete'
+  selection_wmic:
+    CommandLine|contains|all:
+      - 'shadowcopy'
+      - 'delete'
+  selection_vssadmin:
+    CommandLine|contains|all:
+      - 'vssadmin'
+      - 'delete'
+      - 'shadows'
+  condition: 1 of selection_*
+falsepositives:
+  - Backup software that cleans its old copies. Add its account or path as an exception.
+level: high

@@ -1,0 +1,27 @@
+title: Certificate Refused Or Weakly Linked To An Account
+id: 282465d4-f783-5da7-ba50-83bf0dfc8c52
+status: test
+description: |
+  A certificate was used to log on, but the domain controller could not link it to the account in a safe way.
+  It can be an old certificate or an attempt to use the name of someone else.
+  Data: Event 39 in the System log of domain controllers.
+references:
+  - https://attack.mitre.org/techniques/T1649/
+  - https://support.microsoft.com/help/5014754
+date: 2026-12-29
+tags:
+  - attack.credential-access
+  - attack.t1649
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    Provider_Name:
+      - 'Kerberos-Key-Distribution-Center'
+      - 'Microsoft-Windows-Kerberos-Key-Distribution-Center'
+    EventID: 39
+  condition: selection
+falsepositives:
+  - Old certificates of users, phones or VPN clients that must be renewed
+level: medium

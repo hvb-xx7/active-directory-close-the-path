@@ -1,0 +1,29 @@
+title: Service Principal Name Added To A User Account
+id: a614e940-50d7-5b35-82dd-c7e737655a99
+status: test
+description: |
+  A service name (SPN) was written on a normal user account. From that moment, any domain user can request a
+  ticket for it and try to guess its password offline.
+  Data: Event 5136 on domain controllers (audit "Directory Service Changes" and an audit entry on the user objects).
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136
+date: 2026-12-29
+tags:
+  - attack.credential-access
+  - attack.persistence
+  - attack.t1558.003
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+    ObjectClass: user
+    AttributeLDAPDisplayName: servicePrincipalName
+    OperationType: '%%14674'
+  condition: selection
+falsepositives:
+  - Installation of an application that registers its own service account
+level: medium

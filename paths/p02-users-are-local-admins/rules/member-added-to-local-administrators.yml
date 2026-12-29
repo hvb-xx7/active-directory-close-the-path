@@ -1,0 +1,28 @@
+title: Member Added To The Local Administrators Group
+id: 64c0ebe2-a9b5-531d-b10d-d5ae7b88dbc9
+status: test
+description: |
+  Someone was added to the local Administrators group. This shows the path being opened again after it was closed.
+  Data: Event 4732 on workstations and servers (audit "Security Group Management").
+references:
+  - https://attack.mitre.org/techniques/T1098/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4732
+date: 2026-12-29
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+    TargetSid: 'S-1-5-32-544'
+  filter_main_domain_join:
+    MemberSid|endswith: '-512'
+  condition: selection and not 1 of filter_main_*
+falsepositives:
+  - Approved changes by the support team
+  - Group Policy applying the approved list of local administrators
+level: medium

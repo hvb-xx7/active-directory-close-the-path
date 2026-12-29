@@ -1,0 +1,35 @@
+title: Permissions Changed On A Sensitive Active Directory Object
+id: 3e598906-de20-5658-a1f9-87c171a6987d
+status: test
+description: |
+  The permissions of the domain, of AdminSDHolder or of a Group Policy were changed. One line is enough to give
+  hidden control of the domain.
+  Data: Event 5136 on domain controllers (audit "Directory Service Changes" and an audit entry on these objects).
+references:
+  - https://attack.mitre.org/techniques/T1222/001/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136
+date: 2026-12-29
+tags:
+  - attack.persistence
+  - attack.defense-impairment
+  - attack.t1222.001
+  - attack.t1484.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+    AttributeLDAPDisplayName: nTSecurityDescriptor
+    OperationType: '%%14674'
+  selection_class:
+    ObjectClass:
+      - domainDNS
+      - groupPolicyContainer
+  selection_adminsdholder:
+    ObjectDN|startswith: 'CN=AdminSDHolder,'
+  condition: selection and (selection_class or selection_adminsdholder)
+falsepositives:
+  - Installation or update of Exchange
+  - Approved changes of delegation on a Group Policy
+level: high

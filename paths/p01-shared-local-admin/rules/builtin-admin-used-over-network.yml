@@ -1,0 +1,36 @@
+title: Built-in Administrator Account Used Over The Network With NTLM
+id: 836b0d49-7fb9-5326-af81-9fd87eaeda91
+status: test
+description: |
+  The built-in Administrator account (its SID always ends with -500) opened a session from another machine
+  using NTLM. After LAPS and the network logon restriction, this should not happen any more.
+  Data: Event 4624 on workstations and servers (audit "Logon").
+references:
+  - https://attack.mitre.org/techniques/T1078/003/
+  - https://learn.microsoft.com/en-us/archive/blogs/secguide/blocking-remote-use-of-local-accounts
+date: 2026-12-29
+tags:
+  - attack.lateral-movement
+  - attack.t1021.002
+  - attack.t1078.003
+  - attack.t1550.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 3
+    AuthenticationPackageName: NTLM
+    TargetUserSid|startswith: 'S-1-5-21-'
+    TargetUserSid|endswith: '-500'
+  filter_main_local:
+    IpAddress:
+      - '127.0.0.1'
+      - '::1'
+      - '-'
+  condition: selection and not 1 of filter_main_*
+falsepositives:
+  - Support teams or backup tools that still use the built-in Administrator account
+  - The domain Administrator account also ends with -500. It should not be used every day either.
+level: medium

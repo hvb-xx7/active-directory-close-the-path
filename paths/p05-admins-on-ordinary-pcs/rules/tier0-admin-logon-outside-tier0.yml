@@ -1,0 +1,37 @@
+title: Domain Administrator Logged On Outside Tier 0
+id: 6505606a-107c-573f-b9a3-184c41ff6af0
+status: test
+description: |
+  A domain administration account opened a session on a machine that is not a domain controller or an
+  administration workstation. Its credentials may now be exposed on that machine.
+  Fill in your own accounts and machines in pipelines/my-domain.yml before using this rule.
+  Data: Event 4624 on workstations and servers (audit "Logon").
+references:
+  - https://attack.mitre.org/techniques/T1078/002/
+  - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/tier-model
+date: 2026-12-29
+tags:
+  - attack.credential-access
+  - attack.lateral-movement
+  - attack.t1078.002
+  - attack.t1003.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType:
+      - 2
+      - 4
+      - 5
+      - 7
+      - 10
+      - 11
+    TargetUserName|expand: '%tier0_admins%'
+  filter_main_tier0_hosts:
+    Computer|expand: '%tier0_hosts%'
+  condition: selection and not 1 of filter_main_*
+falsepositives:
+  - An emergency account used during a declared incident
+level: high

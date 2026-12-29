@@ -1,0 +1,30 @@
+title: Kerberos Service Ticket Issued With RC4
+id: 5d432d01-1e4a-59c2-b46a-35bb70fe2380
+status: test
+description: |
+  A service ticket was issued with the old RC4 encryption for a normal user account that runs a service.
+  Since the 2026 Windows updates this should be rare, so it is worth checking each time.
+  Data: Event 4769 on domain controllers (audit "Kerberos Service Ticket Operations").
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+  - https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos
+date: 2026-12-29
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    Status: '0x0'
+    TicketEncryptionType: '0x17'
+  filter_main_machine_services:
+    ServiceName|endswith:
+      - '$'
+      - 'krbtgt'
+  condition: selection and not 1 of filter_main_*
+falsepositives:
+  - Old applications or devices that were explicitly allowed to use RC4
+level: high

@@ -1,0 +1,24 @@
+title: New Trust Created With Another Domain
+id: 0e18c4b0-9680-51d9-8c45-25b92b309db9
+status: test
+description: |
+  A trust was created. Accounts of another domain may now be able to enter.
+  Data: Event 4706 on domain controllers (audit "Authentication Policy Change").
+references:
+  - https://attack.mitre.org/techniques/T1484/002/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4706
+date: 2026-12-29
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1484.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4706
+  condition: selection
+falsepositives:
+  - A planned trust with a partner or for a migration
+level: high

@@ -1,0 +1,26 @@
+title: SQL Server Command Shell Setting Changed
+id: d800705e-05a1-5d7d-890e-bbc293008c1a
+status: test
+description: |
+  The option xp_cmdshell, which lets SQL Server run Windows commands, was changed.
+  Data: Event 15457 in the Application log of the SQL server.
+references:
+  - https://attack.mitre.org/techniques/T1505/001/
+date: 2026-12-29
+tags:
+  - attack.execution
+  - attack.persistence
+  - attack.t1505.001
+logsource:
+  product: windows
+  service: application
+detection:
+  selection:
+    Provider_Name|contains: 'MSSQL'
+    EventID: 15457
+    Data|contains: 'xp_cmdshell'
+  condition: selection
+falsepositives:
+  - Maintenance scripts of the database team
+  - The command that turns it off also creates this event
+level: medium

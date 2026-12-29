@@ -1,0 +1,26 @@
+title: Kerberos Ticket Issued Without Pre-Authentication
+id: cde0e063-3904-5a10-826a-da304cbfb664
+status: test
+description: |
+  A ticket was given to an account without asking for proof of the password first. An attacker can take the answer
+  away and guess the password offline.
+  Data: Event 4768 on domain controllers (audit "Kerberos Authentication Service").
+references:
+  - https://attack.mitre.org/techniques/T1558/004/
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768
+date: 2026-12-29
+tags:
+  - attack.credential-access
+  - attack.t1558.004
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4768
+    Status: '0x0'
+    PreAuthType: 0
+  condition: selection
+falsepositives:
+  - Old applications that need this setting. Put them in a list with an owner and an end date.
+level: high

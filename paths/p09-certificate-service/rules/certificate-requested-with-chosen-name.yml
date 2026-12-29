@@ -1,0 +1,27 @@
+title: Certificate Requested With A Name Chosen By The Requester
+id: 70c7b06d-7f2b-5794-93da-ace2e8ebb41d
+status: test
+description: |
+  A certificate request contains a name written by the requester. If this name belongs to someone else, the
+  certificate can be used to connect as this person.
+  Data: Events 4886 and 4887 on the certificate server (audit "Certification Services" and the audit options of the authority).
+references:
+  - https://attack.mitre.org/techniques/T1649/
+  - https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates
+date: 2026-12-29
+tags:
+  - attack.credential-access
+  - attack.t1649
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+      - 4886
+      - 4887
+    Attributes|contains: 'SAN:'
+  condition: selection
+falsepositives:
+  - Requests for web server certificates made by administrators
+level: high
