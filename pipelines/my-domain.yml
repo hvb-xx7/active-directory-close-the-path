@@ -1,0 +1,16 @@
+# Put your own names here, then use this file when you convert the rules:
+#   sigma convert -t splunk -p splunk_windows -p pipelines/my-domain.yml paths/p05-admins-on-ordinary-pcs/rules
+name: My domain
+priority: 10
+vars:
+  tier0_admins:        # accounts that administer the domain
+    - adm0-example1
+    - adm0-example2
+  tier0_hosts:         # domain controllers and administration workstations, full names
+    - DC01.example.local
+    - PAW01.example.local
+  sync_accounts:       # accounts that synchronise the directory with the cloud, often MSOL_xxxx
+    - MSOL_example
+transformations:
+  - id: fill_names
+    type: value_placeholders
