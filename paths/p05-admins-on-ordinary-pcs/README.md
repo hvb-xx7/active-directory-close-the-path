@@ -2,21 +2,23 @@
 
 **Start here.** This is one of the six paths to close first.
 
-## What does the attacker want?
+## 1. The attack
 
-He waits on a PC he controls. When a domain administrator logs on to help the user, his credentials pass through this machine and can be stolen. The attacker does not need to attack the domain controller. The administrator brings him the key. This is one of the first questions in my notes on discovery: where are the admins logged in? In an audit, I found a support team with domain administrator rights, and this weakness was used in a real attack. Each time a technician helped a user, he could leave the key to the domain on that PC.
+> In the threat model, this path protects privileged (admin) credentials.
+
+**What the threat actor wants.** He waits on a PC he controls. When a domain administrator logs on to help the user, his credentials pass through this machine and can be stolen. The attacker does not need to attack the domain controller. The administrator brings him the key. This is one of the first questions in my notes on discovery: where are the admins logged in? In an audit, I found a support team with domain administrator rights, and this weakness was used in a real attack. Each time a technician helped a user, he could leave the key to the domain on that PC.
 
 ATT&CK: [T1003.001 LSASS Memory](https://attack.mitre.org/techniques/T1003/001/), [T1078.002 Domain Accounts](https://attack.mitre.org/techniques/T1078/002/), [T1550.003 Pass the Ticket](https://attack.mitre.org/techniques/T1550/003/), [T1021.001 Remote Desktop Protocol](https://attack.mitre.org/techniques/T1021/001/)
 
-## Am I exposed?
+## 2. The defence by design
 
-Find where domain administrators opened a session during the last 30 days. The script only reads. It changes nothing.
+**Am I exposed?** Find where domain administrators opened a session during the last 30 days. The script only reads. It changes nothing.
 
 ```powershell
 .\check.ps1 -ComputerName PC001, PC002
 ```
 
-## How do I close it?
+**How do I close it?**
 
 1. Take the support team out of Domain Admins. Resetting passwords and unlocking accounts can be delegated on an organizational unit with the Delegation of Control wizard.
 2. Reduce the number of domain administrators. Then separate the accounts. One account to work and read email, another for servers, another for the domain. None of them is used in two levels.
@@ -44,16 +46,16 @@ Find where domain administrators opened a session during the last 30 days. The s
 8. Keep Credential Guard active on workstations and servers, but not on domain controllers. It protects domain credentials in memory. It does not protect local accounts, or the passwords stored for services.
 9. When this is stable, enforce it on the domain controllers with authentication policy silos. Start them in audit mode.
 
-## What can break?
+**What can break?** This path changes how people work, so it is the hardest one. Before linking the policy, look for services and scheduled tasks that run with a domain admin account, because they will stop. Members of Protected Users cannot log on offline or use NTLM, and their ticket lasts four hours. Keep one emergency account outside Protected Users, with its password in a safe, and test it. To go back, unlink the policy and remove the account from the group.
 
-This path changes how people work, so it is the hardest one. Before linking the policy, look for services and scheduled tasks that run with a domain admin account, because they will stop. Members of Protected Users cannot log on offline or use NTLM, and their ticket lasts four hours. Keep one emergency account outside Protected Users, with its password in a safe, and test it. To go back, unlink the policy and remove the account from the group.
-
-## How do I prove it?
+**How do I prove it?**
 
 - Try to open a session on a normal PC with a domain admin account. Windows must refuse, and event 4625 appears on the PC.
 - Run the check again after 30 days. The only machines left should be domain controllers and the administration workstations.
 
-## How do I see an attempt?
+**Who decides?** IT manager, with the support of management. Management supports the rule for everyone, including the most senior administrators. Any exception has a name and an end date.
+
+## 3. The detection
 
 Logs needed: Audit "Logon" on workstations and servers. Event 4672 on the same machine confirms that the session has administration rights. Fill in your accounts and machines in pipelines/my-domain.yml.
 
@@ -63,10 +65,6 @@ Logs needed: Audit "Logon" on workstations and servers. Event 4672 on the same m
 | [WDigest Password Storage Enabled In The Registry](rules/wdigest-password-storage-enabled.yml) | high | 1 |
 
 **What you will not see:** Remote administration that uses only a network logon (type 3), which is too common to alert on by itself. The deny policy covers it.
-
-## Who decides?
-
-IT manager, with the support of management. Management supports the rule for everyone, including the most senior administrators. Any exception has a name and an end date.
 
 ## References
 

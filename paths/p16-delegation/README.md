@@ -1,20 +1,22 @@
 # Path 16. Some servers can act in the name of other users
 
-## What does the attacker want?
+## 1. The attack
 
-He looks for a server that was allowed to use the identity of its visitors. With the oldest form, called unconstrained delegation, the server keeps the ticket of everyone who connects. If a domain administrator, or a domain controller, connects to it, the attacker takes his place.
+> In the threat model, this path protects delegated identity on servers.
+
+**What the threat actor wants.** He looks for a server that was allowed to use the identity of its visitors. With the oldest form, called unconstrained delegation, the server keeps the ticket of everyone who connects. If a domain administrator, or a domain controller, connects to it, the attacker takes his place.
 
 ATT&CK: [T1550.003 Pass the Ticket](https://attack.mitre.org/techniques/T1550/003/), [T1187 Forced Authentication](https://attack.mitre.org/techniques/T1187/)
 
-## Am I exposed?
+## 2. The defence by design
 
-List the accounts that have one of the three forms of delegation. The script only reads. It changes nothing.
+**Am I exposed?** List the accounts that have one of the three forms of delegation. The script only reads. It changes nothing.
 
 ```powershell
 .\check.ps1
 ```
 
-## How do I close it?
+**How do I close it?**
 
 1. Remove unconstrained delegation. Ask the application owner which services the server really needs.
 
@@ -26,16 +28,16 @@ List the accounts that have one of the three forms of delegation. The script onl
 3. Forbid the delegation of administrators, with Protected Users or the "sensitive" option (path 5).
 4. Limit who can modify computer accounts, because this right is enough to create a delegation (paths 8 and 15).
 
-## What can break?
+**What can break?** A web application that reads files or a database in the name of the user may stop. Test with the owner. To go back, use the same command with $true, for this server only and with an end date.
 
-A web application that reads files or a database in the name of the user may stop. Test with the owner. To go back, use the same command with $true, for this server only and with an end date.
-
-## How do I prove it?
+**How do I prove it?**
 
 - Run the check again. Only domain controllers can keep the old form.
 - Open the application with a normal user, then with an administrator account. The second one must fail.
 
-## How do I see an attempt?
+**Who decides?** Application owners. Whether an application that needs the old form is worth the risk it brings to the whole domain.
+
+## 3. The detection
 
 Logs needed: Audit "Computer Account Management", "User Account Management" and "Directory Service Changes" on domain controllers.
 
@@ -45,10 +47,6 @@ Logs needed: Audit "Computer Account Management", "User Account Management" and 
 | [Unconstrained Delegation Enabled On A Computer](rules/unconstrained-delegation-enabled.yml) | high | 1 |
 
 **What you will not see:** The abuse of a delegation that already exists. It looks like normal Kerberos traffic, so remove the ones you do not need instead of watching them.
-
-## Who decides?
-
-Application owners. Whether an application that needs the old form is worth the risk it brings to the whole domain.
 
 ## References
 

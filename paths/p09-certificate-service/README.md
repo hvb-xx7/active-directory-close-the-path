@@ -2,21 +2,23 @@
 
 **Start here.** This is one of the six paths to close first.
 
-## What does the attacker want?
+## 1. The attack
 
-A certificate can replace a password. If a template lets the user choose the name written on the certificate, he asks for one in the name of an administrator and connects as him. A certificate also stays valid when the password of the account is changed.
+> In the threat model, this path protects identity itself, through certificates.
+
+**What the threat actor wants.** A certificate can replace a password. If a template lets the user choose the name written on the certificate, he asks for one in the name of an administrator and connects as him. A certificate also stays valid when the password of the account is changed.
 
 ATT&CK: [T1649 Steal or Forge Authentication Certificates](https://attack.mitre.org/techniques/T1649/), [T1557.001 Name Resolution Poisoning and SMB Relay](https://attack.mitre.org/techniques/T1557/001/)
 
-## Am I exposed?
+## 2. The defence by design
 
-List published templates where the requester chooses the name, without approval, for a certificate that can be used to log on. The script only reads. It changes nothing.
+**Am I exposed?** List published templates where the requester chooses the name, without approval, for a certificate that can be used to log on. The script only reads. It changes nothing.
 
 ```powershell
 .\check.ps1
 ```
 
-## How do I close it?
+**How do I close it?**
 
 1. Stop publishing the templates that nobody uses. This alone removes a large part of the problem.
 2. On the others, in the Subject Name tab, choose "Build from this Active Directory information". If the requester must supply the name, ask for the approval of a certificate manager.
@@ -24,16 +26,16 @@ List published templates where the requester chooses the name, without approval,
 4. If web enrollment is installed, remove it, or allow only HTTPS with Extended Protection and refuse NTLM.
 5. Treat the certificate server as a domain level machine, with the same administrators and the same backup rules as a domain controller.
 
-## What can break?
+**What can break?** Wi-Fi, VPN, web servers and phones may depend on a template. Look at the certificates issued during the last months before changing one. Duplicate the template, correct the copy and move the users, so that you can go back.
 
-Wi-Fi, VPN, web servers and phones may depend on a template. Look at the certificates issued during the last months before changing one. Duplicate the template, correct the copy and move the users, so that you can go back.
-
-## How do I prove it?
+**How do I prove it?**
 
 - Run the check again. It should return nothing, or only templates with approval.
 - With a normal user, request a certificate in the name of a test account. It must be refused or wait for approval.
 
-## How do I see an attempt?
+**Who decides?** IT manager and the owner of the certificate service. Which certificates can be requested without a human approval.
+
+## 3. The detection
 
 Logs needed: Audit "Certification Services" on the certificate server, and turn on the audit options of the authority itself. Event 39 is in the System log of domain controllers.
 
@@ -43,10 +45,6 @@ Logs needed: Audit "Certification Services" on the certificate server, and turn 
 | [Certificate Requested With A Name Chosen By The Requester](rules/certificate-requested-with-chosen-name.yml) | high | 2 |
 
 **What you will not see:** A certificate stolen from a machine and used later. In the investigation, list the certificates issued to the account and revoke them, because changing the password is not enough.
-
-## Who decides?
-
-IT manager and the owner of the certificate service. Which certificates can be requested without a human approval.
 
 ## References
 

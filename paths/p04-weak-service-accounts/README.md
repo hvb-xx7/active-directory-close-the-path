@@ -2,21 +2,23 @@
 
 **Start here.** This is one of the six paths to close first.
 
-## What does the attacker want?
+## 1. The attack
 
-Any domain user can ask for a ticket to a service. Part of this ticket is protected by the password of the account that runs the service. The attacker takes it away and guesses the password on his own machine, without any failed logon. Service accounts are perfect for this: old passwords, and often too many rights. If the account is a domain admin, protections such as Credential Guard or Protected Users do not help, because the password is stored on the machine that runs the service.
+> In the threat model, this path protects service-account credentials.
+
+**What the threat actor wants.** Any domain user can ask for a ticket to a service. Part of this ticket is protected by the password of the account that runs the service. The attacker takes it away and guesses the password on his own machine, without any failed logon. Service accounts are perfect for this: old passwords, and often too many rights. If the account is a domain admin, protections such as Credential Guard or Protected Users do not help, because the password is stored on the machine that runs the service.
 
 ATT&CK: [T1558.003 Kerberoasting](https://attack.mitre.org/techniques/T1558/003/), [T1558.002 Silver Ticket](https://attack.mitre.org/techniques/T1558/002/)
 
-## Am I exposed?
+## 2. The defence by design
 
-List user accounts that run services, the age of their password and their rights. The script only reads. It changes nothing.
+**Am I exposed?** List user accounts that run services, the age of their password and their rights. The script only reads. It changes nothing.
 
 ```powershell
 .\check.ps1
 ```
 
-## How do I close it?
+**How do I close it?**
 
 1. Never run a service with a domain admin account. Take service accounts out of administration groups first, and remove the service name from accounts that no longer run anything.
 2. Move the service to a group managed service account (gMSA). Windows creates a long password and changes it alone. The key must exist for 10 hours before the first account.
@@ -45,17 +47,17 @@ List user accounts that run services, the age of their password and their rights
    ```
 
 
-## What can break?
+**What can break?** The service stops if the password is not changed everywhere at the same time, so find every server that uses the account first. Since the Windows updates of April 2026, domain controllers use AES by default, and the July 2026 updates removed the setting that allowed going back for the whole domain. An old application that only knows RC4 will fail. In this case Microsoft describes an exception for that one account, which you should treat as a signed exception with an end date.
 
-The service stops if the password is not changed everywhere at the same time, so find every server that uses the account first. Since the Windows updates of April 2026, domain controllers use AES by default, and the July 2026 updates removed the setting that allowed going back for the whole domain. An old application that only knows RC4 will fail. In this case Microsoft describes an exception for that one account, which you should treat as a signed exception with an end date.
-
-## How do I prove it?
+**How do I prove it?**
 
 - Run the check again. Look at the password age, the rights, and who can read each gMSA password.
 - Check that events 4769 for this service show encryption type 0x12 (AES256) and no longer 0x17 (RC4).
 - On domain controllers, look at events 201 to 209 from Kdcsvc in the System log. They show what still depends on RC4.
 
-## How do I see an attempt?
+**Who decides?** Application owners. The owner of each service account, and what happens to an application that cannot follow.
+
+## 3. The detection
 
 Logs needed: Audit "Kerberos Service Ticket Operations" and "Directory Service Changes" on domain controllers. Event 5136 also needs an audit entry on the user objects.
 
@@ -65,10 +67,6 @@ Logs needed: Audit "Kerberos Service Ticket Operations" and "Directory Service C
 | [Service Principal Name Added To A User Account](rules/spn-added-to-user-account.yml) | medium | 2 |
 
 **What you will not see:** Requests made with AES, which look like normal traffic. AES makes guessing slower but does not save a weak password. A decoy service account that nobody uses covers this gap well: any ticket for it is an alert.
-
-## Who decides?
-
-Application owners. The owner of each service account, and what happens to an application that cannot follow.
 
 ## References
 

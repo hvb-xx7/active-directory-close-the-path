@@ -1,20 +1,22 @@
 # Path 18. Links to other domains and SQL servers are not controlled
 
-## What does the attacker want?
+## 1. The attack
 
-He looks at what is connected. A trust with a partner or with an old company that was bought can bring him in through a weaker domain. A link between two SQL servers can do the same, because one server runs commands on the other with a stored account.
+> In the threat model, this path protects trust with other domains.
+
+**What the threat actor wants.** He looks at what is connected. A trust with a partner or with an old company that was bought can bring him in through a weaker domain. A link between two SQL servers can do the same, because one server runs commands on the other with a stored account.
 
 ATT&CK: [T1482 Domain Trust Discovery](https://attack.mitre.org/techniques/T1482/), [T1134.005 SID-History Injection](https://attack.mitre.org/techniques/T1134/005/), [T1484.002 Trust Modification](https://attack.mitre.org/techniques/T1484/002/), [T1505.001 SQL Stored Procedures](https://attack.mitre.org/techniques/T1505/001/)
 
-## Am I exposed?
+## 2. The defence by design
 
-List the trusts and their protections, the accounts that carry an old identity, and the links between SQL servers. The script only reads. It changes nothing.
+**Am I exposed?** List the trusts and their protections, the accounts that carry an old identity, and the links between SQL servers. The script only reads. It changes nothing.
 
 ```powershell
 .\check.ps1
 ```
 
-## How do I close it?
+**How do I close it?**
 
 1. Remove the trusts that nobody uses. Each one must have an owner on both sides.
 2. On external trusts, keep SID filtering on. It stops an account of the other domain from claiming to be one of your administrators.
@@ -33,16 +35,16 @@ List the trusts and their protections, the accounts that carry an old identity, 
    ```
 
 
-## What can break?
+**What can break?** SID filtering stops access that depends on SID History, so finish the migration first. A report or a nightly job may use a SQL link. To go back, use the same command with /quarantine:no, for a limited time.
 
-SID filtering stops access that depends on SID History, so finish the migration first. A report or a nightly job may use a SQL link. To go back, use the same command with /quarantine:no, for a limited time.
-
-## How do I prove it?
+**How do I prove it?**
 
 - Run the check again and compare with the signed list of trusts.
 - With an account of the partner domain, try to reach a server that is not allowed. It must be refused.
 
-## How do I see an attempt?
+**Who decides?** IT manager and database owners. Which partners can connect, for what and until when.
+
+## 3. The detection
 
 Logs needed: Audit "Authentication Policy Change" and "User Account Management" on domain controllers. SQL Server writes event 15457 in the Application log.
 
@@ -53,10 +55,6 @@ Logs needed: Audit "Authentication Policy Change" and "User Account Management" 
 | [SQL Server Command Shell Setting Changed](rules/sql-command-shell-changed.yml) | medium | 3 |
 
 **What you will not see:** The use of an existing link by an attacker who already controls the other side. The two domains of the same forest have no real border between them: the forest is the border.
-
-## Who decides?
-
-IT manager and database owners. Which partners can connect, for what and until when.
 
 ## References
 
