@@ -22,6 +22,27 @@ Nineteen of the 20 paths are a setting, a right or a habit. Only one depends on 
 
 ![The target design](images/target.png)
 
+## The three sides of every path
+
+Each path is explained from three sides, because a company needs all of them:
+
+1. **The attack** - what a threat actor wants here, and the technique they use (with the MITRE ATT&CK link). No attack commands.
+2. **The defence by design** - how to check it, how to close it, and how to build the domain so it cannot come back. This is where threat modeling fits.
+3. **The detection** - the logs and a tested Sigma rule, so your SOC sees an attempt.
+
+## The threat model
+
+![What you protect and the boundaries around it](images/threat-model.png)
+
+Start from what you protect (the domain controllers, the directory and its signing key, the privileged accounts), then the boundaries an attacker must cross, and for each weakness: how it is designed out and how it is detected. The full model is in [threat-model/](threat-model/).
+
+## Who this helps
+
+- **Management and risk:** a plain threat model of your Active Directory, and a short list of decisions.
+- **IT and architects:** a target design and the steps to build it.
+- **The SOC:** detections that were tested on real attack recordings.
+- **Auditors:** a read-only check for every weakness.
+
 ## The paths
 
 | Path | Weakness | First | Sigma rules |
@@ -47,7 +68,7 @@ Nineteen of the 20 paths are a setting, a right or a habit. Only one depends on 
 | 19 | [The link with the cloud is badly protected](paths/p19-link-with-the-cloud/) |  | 0 |
 | 20 | [The most sensitive secret of the domain is never renewed](paths/p20-secrets-never-renewed/) |  | 0 |
 
-Each folder answers the same questions: what the attacker wants, how to check, how to close, what can break, how to prove it, how to detect it, and who decides.
+Each folder is in three parts: the attack, the defence by design, and the detection.
 
 ![Map of the 20 paths](images/map.png)
 
