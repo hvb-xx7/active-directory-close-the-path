@@ -8,31 +8,37 @@
 
 ATT&CK: [T1003.006 DCSync](https://attack.mitre.org/techniques/T1003/006/), [T1207 Rogue Domain Controller](https://attack.mitre.org/techniques/T1207/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** List who has the replication rights on the domain. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+List who has the replication rights on the domain.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Keep this right only for domain controllers and for the synchronisation account of Entra Connect, if you synchronise password hashes.
 2. Remove it from old migration accounts, test tools and administrators who received it directly.
 3. Review the Exchange groups. Old versions received strong permissions on the domain.
 4. If you find an account that should not have it, treat it as a possible incident. Look for event 4662 before removing it.
 
-**What can break?** Identity and synchronisation tools may stop if you remove their account. Check the documentation of the product: many need only the right to read changes, and not the right to read passwords.
+**What can break** Identity and synchronisation tools may stop if you remove their account. Check the documentation of the product: many need only the right to read changes, and not the right to read passwords.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again. You must be able to explain each name.
 - Compare the list every quarter. A new name is a reason to investigate.
 
-**Who decides?** IT manager. Every account outside the domain controllers has a written approval.
+**Who decides** IT manager. Every account outside the domain controllers has a written approval.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Directory Service Access" on domain controllers. Add your synchronisation account to pipelines/my-domain.yml.
 

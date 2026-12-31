@@ -8,15 +8,21 @@
 
 ATT&CK: [T1136.002 Domain Account](https://attack.mitre.org/techniques/T1136/002/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** Read the limit, and list the computers that were created this way. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+Read the limit, and list the computers that were created this way.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Create a group for the people who really join computers, and delegate to it the creation of computer objects in the right OU only.
 2. Set the limit to zero.
@@ -28,16 +34,16 @@ ATT&CK: [T1136.002 Domain Account](https://attack.mitre.org/techniques/T1136/002
 3. In the Default Domain Controllers Policy, replace "Authenticated Users" by your group in "Add workstations to domain".
 4. Review the computers found by the check. Delete the ones that nobody recognises after investigation.
 
-**What can break?** The deployment tool or the support team may use this right without knowing it. Give them the delegation before setting the limit to zero. To go back, set the value to 10.
+**What can break** The deployment tool or the support team may use this right without knowing it. Give them the delegation before setting the limit to zero. To go back, set the value to 10.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - With a normal user account, try to join a test machine. It must be refused.
 - Run the check again. The limit is 0 and no new computer appears.
 
-**Who decides?** IT manager. Which team can add a machine to the domain.
+**Who decides** IT manager. Which team can add a machine to the domain.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Computer Account Management" on domain controllers.
 

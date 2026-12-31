@@ -8,15 +8,21 @@
 
 ATT&CK: [T1557.001 Name Resolution Poisoning and SMB Relay](https://attack.mitre.org/techniques/T1557/001/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** Read the state of LLMNR, NetBIOS, SMB signing and NTLM on a machine. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+Read the state of LLMNR, NetBIOS, SMB signing and NTLM on a machine.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Turn off LLMNR by Group Policy: Computer Configuration, Administrative Templates, Network, DNS Client. Enable "Turn off multicast name resolution".
 2. Turn off NetBIOS over TCP/IP, with DHCP option 001 for Microsoft clients or in the network card settings.
@@ -29,16 +35,16 @@ ATT&CK: [T1557.001 Name Resolution Poisoning and SMB Relay](https://attack.mitre
 
 4. Refuse old NTLM: in Security Options, set "LAN Manager authentication level" to "Send NTLMv2 response only. Refuse LM & NTLM".
 
-**What can break?** Old printers, scanners and storage devices are the first to complain. Short names that were never in DNS will stop working, so correct DNS first. Each command above can be reversed with $false, and each policy can be unlinked.
+**What can break** Old printers, scanners and storage devices are the first to complain. Short names that were never in DNS will stop working, so correct DNS first. Each command above can be reversed with $false, and each policy can be unlinked.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check on a sample of machines from every site.
 - Ping a name that does not exist while capturing traffic on the same PC. No request should leave on UDP 5355 or UDP 137.
 
-**Who decides?** IT manager. The date after which a device that needs these protocols is replaced or isolated.
+**Who decides** IT manager. The date after which a device that needs these protocols is replaced or isolated.
 
-## 3. The detection
+## 4. The detection
 
 **What you will not see:** The fake answer itself. Windows does not log it, so I publish no rule for this path. A network sensor can see it. This is a good example of a path where the design has to do the work, because the detection will not.
 

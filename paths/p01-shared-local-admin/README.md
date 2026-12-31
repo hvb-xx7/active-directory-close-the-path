@@ -10,15 +10,21 @@
 
 ATT&CK: [T1078.003 Local Accounts](https://attack.mitre.org/techniques/T1078/003/), [T1550.002 Pass the Hash](https://attack.mitre.org/techniques/T1550/002/), [T1021.002 SMB/Windows Admin Shares](https://attack.mitre.org/techniques/T1021/002/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** List the computers that have no password managed by LAPS. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+List the computers that have no password managed by LAPS.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Prepare the domain. The first command runs once for the forest and cannot be undone, so plan it as a schema change.
 
@@ -43,17 +49,17 @@ ATT&CK: [T1078.003 Local Accounts](https://attack.mitre.org/techniques/T1078/003
 4. Turn it on by Group Policy: Computer Configuration, Administrative Templates, System, LAPS. Set the backup directory to Active Directory.
 5. Stop local administrators from connecting over the network. In User Rights Assignment, add "Local account and member of Administrators group" to "Deny access to this computer from the network".
 
-**What can break?** Scripts, backup or support tools that use the shared password will stop. Look for them before, and start with ten machines. Do not deny all local accounts, because Windows clusters use a local account that is not an administrator. To go back, unlink the policy. The password already stored in Active Directory stays readable.
+**What can break** Scripts, backup or support tools that use the shared password will stop. Look for them before, and start with ten machines. Do not deny all local accounts, because Windows clusters use a local account that is not an administrator. To go back, unlink the policy. The password already stored in Active Directory stays readable.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again. The list should be empty, or contain only the exceptions you signed.
 - On one machine, look for event 10018 in the LAPS log. It confirms that the password was updated in Active Directory.
 - From another PC, try to connect with the local administrator account. It must be refused.
 
-**Who decides?** IT manager. Who can read these passwords, and what the support team does when a PC is offline.
+**Who decides** IT manager. Who can read these passwords, and what the support team does when a PC is offline.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Logon" on workstations and servers. The second rule needs Sysmon.
 

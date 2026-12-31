@@ -10,15 +10,21 @@
 
 ATT&CK: [T1110.003 Password Spraying](https://attack.mitre.org/techniques/T1110/003/), [T1133 External Remote Services](https://attack.mitre.org/techniques/T1133/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** Read the password policy and list the accounts that escape it. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+Read the password policy and list the accounts that escape it.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Ask for a second factor on everything open to the internet: VPN, email, remote desktop and cloud. Start with the administrators.
 2. Refuse common passwords and the name of the company. Microsoft Entra Password Protection does this on domain controllers. Check the licence it needs.
@@ -40,16 +46,16 @@ ATT&CK: [T1110.003 Password Spraying](https://attack.mitre.org/techniques/T1110/
    ```
 
 
-**What can break?** A lockout limit that is too low lets an attacker block the whole company on purpose. Change the values step by step and warn the support team. Without a second factor, a longer password helps but does not solve the problem.
+**What can break** A lockout limit that is too low lets an attacker block the whole company on purpose. Change the values step by step and warn the support team. Without a second factor, a longer password helps but does not solve the problem.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Try to connect to the VPN and email from outside with only a password. It must fail.
 - Try to set a password with the name of the company. It must be refused.
 
-**Who decides?** Management and the security team. Remote access without a second factor is closed for everyone, including directors and suppliers.
+**Who decides** Management and the security team. Remote access without a second factor is closed for everyone, including directors and suppliers.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Kerberos Authentication Service" on domain controllers.
 

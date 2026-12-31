@@ -10,15 +10,21 @@
 
 ATT&CK: [T1003.001 LSASS Memory](https://attack.mitre.org/techniques/T1003/001/), [T1078.002 Domain Accounts](https://attack.mitre.org/techniques/T1078/002/), [T1550.003 Pass the Ticket](https://attack.mitre.org/techniques/T1550/003/), [T1021.001 Remote Desktop Protocol](https://attack.mitre.org/techniques/T1021/001/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** Find where domain administrators opened a session during the last 30 days. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+Find where domain administrators opened a session during the last 30 days.
 
 ```powershell
 .\check.ps1 -ComputerName PC001, PC002
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Take the support team out of Domain Admins. Resetting passwords and unlocking accounts can be delegated on an organizational unit with the Delegation of Control wizard.
 2. Reduce the number of domain administrators. Then separate the accounts. One account to work and read email, another for servers, another for the domain. None of them is used in two levels.
@@ -46,16 +52,16 @@ ATT&CK: [T1003.001 LSASS Memory](https://attack.mitre.org/techniques/T1003/001/)
 8. Keep Credential Guard active on workstations and servers, but not on domain controllers. It protects domain credentials in memory. It does not protect local accounts, or the passwords stored for services.
 9. When this is stable, enforce it on the domain controllers with authentication policy silos. Start them in audit mode.
 
-**What can break?** This path changes how people work, so it is the hardest one. Before linking the policy, look for services and scheduled tasks that run with a domain admin account, because they will stop. Members of Protected Users cannot log on offline or use NTLM, and their ticket lasts four hours. Keep one emergency account outside Protected Users, with its password in a safe, and test it. To go back, unlink the policy and remove the account from the group.
+**What can break** This path changes how people work, so it is the hardest one. Before linking the policy, look for services and scheduled tasks that run with a domain admin account, because they will stop. Members of Protected Users cannot log on offline or use NTLM, and their ticket lasts four hours. Keep one emergency account outside Protected Users, with its password in a safe, and test it. To go back, unlink the policy and remove the account from the group.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Try to open a session on a normal PC with a domain admin account. Windows must refuse, and event 4625 appears on the PC.
 - Run the check again after 30 days. The only machines left should be domain controllers and the administration workstations.
 
-**Who decides?** IT manager, with the support of management. Management supports the rule for everyone, including the most senior administrators. Any exception has a name and an end date.
+**Who decides** IT manager, with the support of management. Management supports the rule for everyone, including the most senior administrators. Any exception has a name and an end date.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Logon" on workstations and servers. Event 4672 on the same machine confirms that the session has administration rights. Fill in your accounts and machines in pipelines/my-domain.yml.
 

@@ -8,15 +8,21 @@
 
 ATT&CK: [T1078.002 Domain Accounts](https://attack.mitre.org/techniques/T1078/002/), [T1098.007 Additional Local or Domain Groups](https://attack.mitre.org/techniques/T1098/007/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** List every member of the powerful groups, including members of members. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+List every member of the powerful groups, including members of members.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. For each member, write the reason. If nobody knows, disable the account and wait before deleting it.
 2. Keep fewer than five people with domain rights, and no service account. This is the number Microsoft gives in its tier model.
@@ -29,16 +35,16 @@ ATT&CK: [T1078.002 Domain Accounts](https://attack.mitre.org/techniques/T1078/00
 4. Empty Account Operators, Server Operators, Print Operators and Backup Operators, unless a written reason exists. Delegate the exact task instead.
 5. Keep the built-in Administrator account for emergencies, with its password in a safe.
 
-**What can break?** An old application may depend on a domain admin account. Find it with the logons of this account (event 4624) before removing the right. To go back, add the member again, with an end date.
+**What can break** An old application may depend on a domain admin account. Find it with the logons of this account (event 4624) before removing the right. To go back, add the member again, with an end date.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again and compare with the signed list.
 - Ask one removed person to try an operation on a domain controller. It must be refused.
 
-**Who decides?** Management and the IT manager. The list of people is signed by management every quarter. Seniority is not a reason to be on it.
+**Who decides** Management and the IT manager. The list of people is signed by management every quarter. Seniority is not a reason to be on it.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Security Group Management" on domain controllers.
 

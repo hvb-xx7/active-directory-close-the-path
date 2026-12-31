@@ -10,15 +10,21 @@
 
 ATT&CK: [T1003.003 NTDS](https://attack.mitre.org/techniques/T1003/003/), [T1490 Inhibit System Recovery](https://attack.mitre.org/techniques/T1490/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** Read the date of the last backup of Active Directory, and who can make or restore one. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+Read the date of the last backup of Active Directory, and who can make or restore one.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Back up at least two domain controllers, with the system state, every day.
 2. Keep one copy that the domain cannot reach: offline, or on a storage where nobody can delete before a date.
@@ -26,16 +32,16 @@ ATT&CK: [T1003.003 NTDS](https://attack.mitre.org/techniques/T1003/003/), [T1490
 4. Encrypt the backups of domain controllers and limit who can restore them. Whoever can restore one can read all the passwords.
 5. Restore the domain in an isolated network once a year, with a clock. Microsoft publishes the complete procedure.
 
-**What can break?** Separate accounts for backup make daily work slower. The offline copy needs someone to check it. The first restoration test often fails, and this is exactly why you do it.
+**What can break** Separate accounts for backup make daily work slower. The offline copy needs someone to check it. The first restoration test often fails, and this is exactly why you do it.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - With a domain admin account, try to delete a backup. It must fail.
 - Write down how long the last full restoration took. If nobody knows, this path is open.
 
-**Who decides?** Management and the backup owner. How many hours the company can live without its directory. This number decides the budget for backup.
+**Who decides** Management and the backup owner. How many hours the company can live without its directory. This number decides the budget for backup.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Process Creation" with the command line, on domain controllers and backup servers.
 

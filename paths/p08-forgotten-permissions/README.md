@@ -8,31 +8,37 @@
 
 ATT&CK: [T1222.001 Windows Permissions](https://attack.mitre.org/techniques/T1222/001/), [T1484.001 Group Policy Modification](https://attack.mitre.org/techniques/T1484/001/), [T1098 Account Manipulation](https://attack.mitre.org/techniques/T1098/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** List who can modify the domain, the template of protected accounts (AdminSDHolder), the domain controllers OU and every Group Policy. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+List who can modify the domain, the template of protected accounts (AdminSDHolder), the domain controllers OU and every Group Policy.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Export the result and keep it as your reference. The next review will only look at the differences.
 2. For each unknown name, find the project or the person. Remove the permission in the Security tab, one at a time.
 3. In the Group Policy console, open the Delegation tab of each policy linked to the domain or to the domain controllers. Only domain administrators should be able to edit it.
 4. Treat AdminSDHolder as critical. Windows copies its permissions to all protected accounts, so one bad line there comes back even after you clean the accounts.
 
-**What can break?** Identity tools, Exchange and support teams use delegated permissions. Check with their owners before removing anything. To go back, use the export to put the same line back.
+**What can break** Identity tools, Exchange and support teams use delegated permissions. Check with their owners before removing anything. To go back, use the export to put the same line back.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again. The result must match the approved list.
 - With an old project account, try to change the password of a test administrator. It must be refused.
 
-**Who decides?** IT manager. Who can approve a new delegation, and who reviews them every six months.
+**Who decides** IT manager. Who can approve a new delegation, and who reviews them every six months.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Directory Service Changes" on domain controllers. Event 5136 also needs an audit entry on these objects.
 

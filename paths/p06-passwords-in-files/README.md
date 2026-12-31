@@ -8,31 +8,37 @@
 
 ATT&CK: [T1552.006 Group Policy Preferences](https://attack.mitre.org/techniques/T1552/006/), [T1552.001 Credentials In Files](https://attack.mitre.org/techniques/T1552/001/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** Search SYSVOL for old policy passwords, and for scripts that seem to contain one. The script shows only the file and the line number, never the password. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+Search SYSVOL for old policy passwords, and for scripts that seem to contain one. The script shows only the file and the line number, never the password.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Change the password first. Consider it known, because every user could read it.
 2. Delete the Group Policy setting that contains it, in the policy editor, then check that the file is gone.
 3. Replace the need. LAPS for local administrators (path 1), a gMSA for services (path 4), a password vault for the rest.
 4. Do the same search on the shared folders of IT, then on the others.
 
-**What can break?** A scheduled task or a mapped drive may still use the old password. Search for the account in event 4625 after the change to find what was forgotten.
+**What can break** A scheduled task or a mapped drive may still use the old password. Search for the account in event 4625 after the change to find what was forgotten.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again. It should return nothing.
 - Check that the old password no longer works.
 
-**Who decides?** System administrators. Where passwords can be stored from now on, and who gives access to the vault.
+**Who decides** System administrators. Where passwords can be stored from now on, and who gives access to the vault.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Process Creation" with the command line, or Sysmon event 1.
 

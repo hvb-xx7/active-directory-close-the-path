@@ -10,15 +10,21 @@
 
 ATT&CK: [T1558.003 Kerberoasting](https://attack.mitre.org/techniques/T1558/003/), [T1558.002 Silver Ticket](https://attack.mitre.org/techniques/T1558/002/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** List user accounts that run services, the age of their password and their rights. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+List user accounts that run services, the age of their password and their rights.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Never run a service with a domain admin account. Take service accounts out of administration groups first, and remove the service name from accounts that no longer run anything.
 2. Move the service to a group managed service account (gMSA). Windows creates a long password and changes it alone. The key must exist for 10 hours before the first account.
@@ -47,17 +53,17 @@ ATT&CK: [T1558.003 Kerberoasting](https://attack.mitre.org/techniques/T1558/003/
    ```
 
 
-**What can break?** The service stops if the password is not changed everywhere at the same time, so find every server that uses the account first. Since the Windows updates of April 2026, domain controllers use AES by default, and the July 2026 updates removed the setting that allowed going back for the whole domain. An old application that only knows RC4 will fail. In this case Microsoft describes an exception for that one account, which you should treat as a signed exception with an end date.
+**What can break** The service stops if the password is not changed everywhere at the same time, so find every server that uses the account first. Since the Windows updates of April 2026, domain controllers use AES by default, and the July 2026 updates removed the setting that allowed going back for the whole domain. An old application that only knows RC4 will fail. In this case Microsoft describes an exception for that one account, which you should treat as a signed exception with an end date.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again. Look at the password age, the rights, and who can read each gMSA password.
 - Check that events 4769 for this service show encryption type 0x12 (AES256) and no longer 0x17 (RC4).
 - On domain controllers, look at events 201 to 209 from Kdcsvc in the System log. They show what still depends on RC4.
 
-**Who decides?** Application owners. The owner of each service account, and what happens to an application that cannot follow.
+**Who decides** Application owners. The owner of each service account, and what happens to an application that cannot follow.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Kerberos Service Ticket Operations" and "Directory Service Changes" on domain controllers. Event 5136 also needs an audit entry on the user objects.
 

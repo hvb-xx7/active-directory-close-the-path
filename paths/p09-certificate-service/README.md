@@ -10,15 +10,21 @@
 
 ATT&CK: [T1649 Steal or Forge Authentication Certificates](https://attack.mitre.org/techniques/T1649/), [T1557.001 Name Resolution Poisoning and SMB Relay](https://attack.mitre.org/techniques/T1557/001/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** List published templates where the requester chooses the name, without approval, for a certificate that can be used to log on. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+List published templates where the requester chooses the name, without approval, for a certificate that can be used to log on.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Stop publishing the templates that nobody uses. This alone removes a large part of the problem.
 2. On the others, in the Subject Name tab, choose "Build from this Active Directory information". If the requester must supply the name, ask for the approval of a certificate manager.
@@ -26,16 +32,16 @@ ATT&CK: [T1649 Steal or Forge Authentication Certificates](https://attack.mitre.
 4. If web enrollment is installed, remove it, or allow only HTTPS with Extended Protection and refuse NTLM.
 5. Treat the certificate server as a domain level machine, with the same administrators and the same backup rules as a domain controller.
 
-**What can break?** Wi-Fi, VPN, web servers and phones may depend on a template. Look at the certificates issued during the last months before changing one. Duplicate the template, correct the copy and move the users, so that you can go back.
+**What can break** Wi-Fi, VPN, web servers and phones may depend on a template. Look at the certificates issued during the last months before changing one. Duplicate the template, correct the copy and move the users, so that you can go back.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again. It should return nothing, or only templates with approval.
 - With a normal user, request a certificate in the name of a test account. It must be refused or wait for approval.
 
-**Who decides?** IT manager and the owner of the certificate service. Which certificates can be requested without a human approval.
+**Who decides** IT manager and the owner of the certificate service. Which certificates can be requested without a human approval.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Certification Services" on the certificate server, and turn on the audit options of the authority itself. Event 39 is in the System log of domain controllers.
 

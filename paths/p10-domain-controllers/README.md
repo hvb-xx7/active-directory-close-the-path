@@ -8,15 +8,21 @@
 
 ATT&CK: [T1068 Exploitation for Privilege Escalation](https://attack.mitre.org/techniques/T1068/), [T1210 Exploitation of Remote Services](https://attack.mitre.org/techniques/T1210/), [T1556.001 Domain Controller Authentication](https://attack.mitre.org/techniques/T1556/001/), [T1547.005 Security Support Provider](https://attack.mitre.org/techniques/T1547/005/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** For each domain controller, read the last update, the installed roles, the print service and the memory protection. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+For each domain controller, read the last update, the installed roles, the print service and the memory protection.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Install security updates on domain controllers first, not last. Have at least two, so that one can restart during the day.
 2. Move the other roles and tools to member servers. Keep only Active Directory and DNS.
@@ -31,16 +37,16 @@ ATT&CK: [T1068 Exploitation for Privilege Escalation](https://attack.mitre.org/t
 5. Make sure that the DSRM recovery account cannot open a normal session. The value DsrmAdminLogonBehavior must be 0 or absent. Change its password and keep it in the safe.
 6. Apply the same rules to the virtualisation platform. Whoever controls it can copy a domain controller.
 
-**What can break?** Old agents may not load with LSA protection. If printers are published in the directory, the print service on domain controllers also cleans old ones, so check this before. To go back, start the service again or remove the value.
+**What can break** Old agents may not load with LSA protection. If printers are published in the directory, the print service on domain controllers also cleans old ones, so check this before. To go back, start the service again or remove the value.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again after each monthly update.
 - From a normal PC, try to open a file share or a web page on a domain controller, other than SYSVOL and NETLOGON. There should be none.
 
-**Who decides?** IT manager. Domain controllers are updated within a fixed number of days, even if it needs an interruption.
+**Who decides** IT manager. Domain controllers are updated within a fixed number of days, even if it needs an interruption.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "User Account Management" on domain controllers.
 

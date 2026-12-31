@@ -8,15 +8,21 @@
 
 ATT&CK: [T1558.001 Golden Ticket](https://attack.mitre.org/techniques/T1558/001/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** Read the date of the last change. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+Read the date of the last change.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Check that all domain controllers replicate without error.
 
@@ -29,16 +35,16 @@ ATT&CK: [T1558.001 Golden Ticket](https://attack.mitre.org/techniques/T1558/001/
 4. Put it in the calendar. Twice a year is a reasonable rhythm, and also when a domain administrator leaves in bad conditions.
 5. Do the same with the passwords of the built-in Administrator and of the recovery account (DSRM).
 
-**What can break?** Two changes too close together disconnect users and services, because their tickets are no longer accepted. After a confirmed compromise you may accept this effect, but do it inside a complete recovery plan. There is no way back.
+**What can break** Two changes too close together disconnect users and services, because their tickets are no longer accepted. After a confirmed compromise you may accept this effect, but do it inside a complete recovery plan. There is no way back.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - The date must be recent and the replication without error.
 - Some non-Windows systems keep old tickets. Check them on the day after.
 
-**Who decides?** IT manager. The date of the change is announced to the application owners, like any other maintenance.
+**Who decides** IT manager. The date of the change is announced to the application owners, like any other maintenance.
 
-## 3. The detection
+## 4. The detection
 
 **What you will not see:** A forged ticket looks like a real one, and I have no simple rule that I trust, so I publish none. Products such as Defender for Identity look for it. The regular change of the secret limits how long a stolen copy can be used.
 

@@ -8,15 +8,21 @@
 
 ATT&CK: [T1558.004 AS-REP Roasting](https://attack.mitre.org/techniques/T1558/004/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** List the accounts where pre-authentication is off. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+List the accounts where pre-authentication is off.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. For each account, find the application and test it with the protection on. Most of the time nobody remembers why it was changed.
 2. Turn the protection on again, then change the password.
@@ -26,16 +32,16 @@ ATT&CK: [T1558.004 AS-REP Roasting](https://attack.mitre.org/techniques/T1558/00
    ```
 
 
-**What can break?** A very old application or a non-Windows system may fail to authenticate. To go back, use the same command with $true, give the account a random password of 30 characters or more, and remove its rights.
+**What can break** A very old application or a non-Windows system may fail to authenticate. To go back, use the same command with $true, give the account a random password of 30 characters or more, and remove its rights.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again. The list should be empty.
 - Event 4768 for this account should show a pre-authentication type other than 0.
 
-**Who decides?** Application owners. The owner of any exception, and its end date. This path is often closed in one afternoon.
+**Who decides** Application owners. The owner of any exception, and its end date. This path is often closed in one afternoon.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Kerberos Authentication Service" and "User Account Management" on domain controllers.
 

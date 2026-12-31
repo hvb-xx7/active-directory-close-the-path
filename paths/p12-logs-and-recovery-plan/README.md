@@ -8,15 +8,21 @@
 
 ATT&CK: [T1685.001 Disable or Modify Windows Event Log](https://attack.mitre.org/techniques/T1685/001/), [T1685.005 Clear Windows Event Logs](https://attack.mitre.org/techniques/T1685/005/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** Read the audit settings and the size of the Security log on each domain controller. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+Read the audit settings and the size of the Security log on each domain controller.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Turn on the audit settings listed at the beginning of this guide, by a policy on the Domain Controllers OU.
 2. Increase the Security log, so that it keeps several days if the collection stops.
@@ -30,16 +36,16 @@ ATT&CK: [T1685.001 Disable or Modify Windows Event Log](https://attack.mitre.org
 5. Create decoys: a service account that nobody uses, a fake administrator, a password left in a script. Any use of them is suspicious.
 6. Write the recovery plan on paper: who decides, who to call, where the offline backup is, and how people talk when email is down.
 
-**What can break?** More audit means more storage. Start with domain controllers and the events of this guide.
+**What can break** More audit means more storage. Start with domain controllers and the events of this guide.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Clear the log of a test server and count the minutes until someone calls you.
 - Do a one-hour exercise with management: the domain is lost on a Friday evening, who does what?
 
-**Who decides?** Management and the security team. Who answers at night. If the answer is nobody, management should know it and accept it in writing.
+**Who decides** Management and the security team. Who answers at night. If the answer is nobody, management should know it and accept it in writing.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Audit Policy Change" on all servers. Events 1102 and 4719 are in the Security log.
 

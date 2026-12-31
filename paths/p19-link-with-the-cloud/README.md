@@ -8,15 +8,21 @@
 
 ATT&CK: [T1556.007 Hybrid Identity](https://attack.mitre.org/techniques/T1556/007/), [T1606.002 SAML Tokens](https://attack.mitre.org/techniques/T1606/002/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** Find the synchronisation accounts, the age of the single sign-on key, and the servers that hold these roles. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+Find the synchronisation accounts, the age of the single sign-on key, and the servers that hold these roles.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Move the Entra Connect server to the domain level: same administrators, same workstations and same backup rules as a domain controller.
 2. Do not synchronise domain administrators to the cloud. Create cloud administrators that exist only there, with a strong second factor.
@@ -24,16 +30,16 @@ ATT&CK: [T1556.007 Hybrid Identity](https://attack.mitre.org/techniques/T1556/00
 4. If you use AD FS, protect its signing certificate with a hardware module, or plan to move the authentication to Entra.
 5. Keep Entra Connect updated, and check the end of support of your version.
 
-**What can break?** If synchronisation stops, password changes no longer reach the cloud. Keep two cloud emergency accounts that do not depend on your domain, and test them every quarter.
+**What can break** If synchronisation stops, password changes no longer reach the cloud. Keep two cloud emergency accounts that do not depend on your domain, and test them every quarter.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - With a server administrator account, try to log on to the synchronisation server. It must be refused.
 - Check in Entra that no administrator role belongs to a synchronised account.
 
-**Who decides?** IT manager and the cloud owner. Who owns the link between the two worlds. In many companies, each team believes that it is the other one.
+**Who decides** IT manager and the cloud owner. Who owns the link between the two worlds. In many companies, each team believes that it is the other one.
 
-## 3. The detection
+## 4. The detection
 
 **What you will not see:** I found no public recording to test a rule for this path, so I publish none. Two rules from other paths help: a domain administrator outside his level (path 5), and a copy of passwords from an unexpected account (path 17). For the cloud side, use the sign-in and audit logs of Entra.
 

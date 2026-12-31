@@ -8,31 +8,37 @@
 
 ATT&CK: [T1078.002 Domain Accounts](https://attack.mitre.org/techniques/T1078/002/), [T1003.001 LSASS Memory](https://attack.mitre.org/techniques/T1003/001/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** List the members of the local Administrators group on a set of machines. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+List the members of the local Administrators group on a set of machines.
 
 ```powershell
 .\check.ps1 -ComputerName PC001, PC002
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Write the list of who needs these rights, and why. Most of the time it is one application.
 2. Give these people a second account for the installation tasks, or use a tool that raises rights for one program only. For support teams, PowerShell JEA can allow a few commands without giving the full administrator right.
 3. Control the group by Group Policy: Computer Configuration, Preferences, Control Panel Settings, Local Users and Groups. Update "Administrators (built-in)", delete all member users and groups, then add only the approved ones.
 4. Apply it department by department, and check the result on one machine with gpresult /h report.html.
 
-**What can break?** Old business applications may refuse to start. Often the application only needs to write in one folder, and a permission on this folder is enough. To go back, unlink the policy and put the user back for that machine only, with an end date.
+**What can break** Old business applications may refuse to start. Often the application only needs to write in one folder, and a permission on this folder is enough. To go back, unlink the policy and put the user back for that machine only, with an end date.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again on the same machines.
 - Log on as a normal user and try to install a program. Windows must ask for another account.
 
-**Who decides?** IT manager and department heads. Which people keep these rights, for which application and until when.
+**Who decides** IT manager and department heads. Which people keep these rights, for which application and until when.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Security Group Management" on workstations and servers. Without event collection from workstations, you will not see it.
 

@@ -8,15 +8,21 @@
 
 ATT&CK: [T1482 Domain Trust Discovery](https://attack.mitre.org/techniques/T1482/), [T1134.005 SID-History Injection](https://attack.mitre.org/techniques/T1134/005/), [T1484.002 Trust Modification](https://attack.mitre.org/techniques/T1484/002/), [T1505.001 SQL Stored Procedures](https://attack.mitre.org/techniques/T1505/001/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** List the trusts and their protections, the accounts that carry an old identity, and the links between SQL servers. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+List the trusts and their protections, the accounts that carry an old identity, and the links between SQL servers.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Remove the trusts that nobody uses. Each one must have an owner on both sides.
 2. On external trusts, keep SID filtering on. It stops an account of the other domain from claiming to be one of your administrators.
@@ -35,16 +41,16 @@ ATT&CK: [T1482 Domain Trust Discovery](https://attack.mitre.org/techniques/T1482
    ```
 
 
-**What can break?** SID filtering stops access that depends on SID History, so finish the migration first. A report or a nightly job may use a SQL link. To go back, use the same command with /quarantine:no, for a limited time.
+**What can break** SID filtering stops access that depends on SID History, so finish the migration first. A report or a nightly job may use a SQL link. To go back, use the same command with /quarantine:no, for a limited time.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again and compare with the signed list of trusts.
 - With an account of the partner domain, try to reach a server that is not allowed. It must be refused.
 
-**Who decides?** IT manager and database owners. Which partners can connect, for what and until when.
+**Who decides** IT manager and database owners. Which partners can connect, for what and until when.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Authentication Policy Change" and "User Account Management" on domain controllers. SQL Server writes event 15457 in the Application log.
 

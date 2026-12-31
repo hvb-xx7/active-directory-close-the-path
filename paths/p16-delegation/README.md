@@ -8,15 +8,21 @@
 
 ATT&CK: [T1550.003 Pass the Ticket](https://attack.mitre.org/techniques/T1550/003/), [T1187 Forced Authentication](https://attack.mitre.org/techniques/T1187/)
 
-## 2. The defence by design
+## 2. The audit (read-only)
 
-**Am I exposed?** List the accounts that have one of the three forms of delegation. The script only reads. It changes nothing.
+This step only reads. It changes nothing, and is safe to run on a live domain.
+
+List the accounts that have one of the three forms of delegation.
 
 ```powershell
 .\check.ps1
 ```
 
-**How do I close it?**
+## 3. The remediation (changes)
+
+These steps change the domain. They are for the domain owner to make, in a lab first, with the way back written down.
+
+**How to close it**
 
 1. Remove unconstrained delegation. Ask the application owner which services the server really needs.
 
@@ -28,16 +34,16 @@ ATT&CK: [T1550.003 Pass the Ticket](https://attack.mitre.org/techniques/T1550/00
 3. Forbid the delegation of administrators, with Protected Users or the "sensitive" option (path 5).
 4. Limit who can modify computer accounts, because this right is enough to create a delegation (paths 8 and 15).
 
-**What can break?** A web application that reads files or a database in the name of the user may stop. Test with the owner. To go back, use the same command with $true, for this server only and with an end date.
+**What can break** A web application that reads files or a database in the name of the user may stop. Test with the owner. To go back, use the same command with $true, for this server only and with an end date.
 
-**How do I prove it?**
+**How to prove it is closed**
 
 - Run the check again. Only domain controllers can keep the old form.
 - Open the application with a normal user, then with an administrator account. The second one must fail.
 
-**Who decides?** Application owners. Whether an application that needs the old form is worth the risk it brings to the whole domain.
+**Who decides** Application owners. Whether an application that needs the old form is worth the risk it brings to the whole domain.
 
-## 3. The detection
+## 4. The detection
 
 Logs needed: Audit "Computer Account Management", "User Account Management" and "Directory Service Changes" on domain controllers.
 
