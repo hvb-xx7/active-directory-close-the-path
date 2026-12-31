@@ -10,7 +10,6 @@ git clone --depth 1 https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES
 git clone --depth 1 https://github.com/mdecrevoisier/EVTX-to-MITRE-Attack
 git clone --depth 1 https://github.com/Yamato-Security/hayabusa-sample-evtx
 git clone --depth 1 https://github.com/SigmaHQ/sigma
-git clone --depth 1 https://github.com/OTRF/Security-Datasets
 ```
 
 These files contain traces of attacks. Your antivirus may react. Use a test machine.

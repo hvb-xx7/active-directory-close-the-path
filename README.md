@@ -74,7 +74,7 @@ Each folder is in three parts: the attack, the defence by design, and the detect
 
 ## The rules
 
-There are 27 Sigma rules. Each one was run on public recordings of real attacks, and kept only if it found something. See [tools/](tools/) to repeat the test, and [pipelines/my-domain.yml](pipelines/my-domain.yml) to add your own account and machine names.
+There are 27 Sigma rules. Each one was run against more than 1,600 public recordings of real attacks (EVTX-ATTACK-SAMPLES, EVTX-to-MITRE-Attack, Hayabusa, and the SigmaHQ test logs), and kept only if it fired on a recording of the technique it targets. [tools/results.txt](tools/results.txt) shows which recording each rule matched; [tools/](tools/) repeats the test, and [pipelines/my-domain.yml](pipelines/my-domain.yml) adds your own account and machine names.
 
 A test like this does not measure false alerts. Try each rule on your own logs first.
 
