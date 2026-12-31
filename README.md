@@ -18,6 +18,25 @@ Work only on a domain you are responsible for, and test in a lab before.
 
 Each path has two phases: an **audit** that only reads, and a **remediation** that changes the domain. The suggested way to work is to run all the audits first and collect the findings, then do the remediation as a planned change for the domain owner, in a lab first.
 
+## How to run the checks
+
+The checks are PowerShell. Run them on a Windows machine joined to the domain, from a PowerShell window opened as administrator. A normal domain account can read most of what they need, and a few need an account that can read the whole directory.
+
+They use the ActiveDirectory module, which comes with the Remote Server Administration Tools (RSAT). On Windows 10 and 11, add "RSAT: Active Directory Domain Services and Lightweight Directory Services Tools" under Settings, Apps, Optional features. On a server, run `Install-WindowsFeature RSAT-AD-PowerShell`.
+
+To run one check, open the path folder and run its script. The first line of the script says what it does.
+
+```powershell
+cd paths/p01-shared-local-admin
+.\check.ps1
+```
+
+Some checks look at other machines and take a list of names, for example `.\check.ps1 -ComputerName PC001, PC002`.
+
+**How to read the result.** Each check prints what is wrong, not what is right. If it prints a list, those are the things to look at. If it prints nothing, or an empty list, that path looks clean. A few checks print every member of a group, such as the local administrators, and there you read the list and decide what should not be there.
+
+The checks only read. They change nothing, so they are safe on a live domain. The commands that change the domain are in the remediation part of each path, for the domain owner to run in a lab first.
+
 ## It is mostly configuration
 
 Nineteen of the 20 paths are a setting, a right or a habit. Only one depends on a missing update. So the repo starts with the [design](design/): which architecture to choose (levels, red forest, access planes) and how to build it, so that the misconfiguration does not come back.
