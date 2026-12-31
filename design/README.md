@@ -25,7 +25,7 @@ The levels, also called the tier model, split administration into three levels b
 
 The rule is simple. An account of one level signs in only to the machines of that level. A domain administrator never signs in to an ordinary PC, and a normal user is never an administrator of a server. This is what stops the attack in this guide. A password stolen on a PC is useless on a server or a domain controller, so the attacker cannot climb from one computer up to the domain.
 
-This is the design the whole guide points to. Fixing one setting closes one path, but the misconfiguration often comes back. Building the levels closes several paths at once and keeps them closed, because the separation is now part of how the domain is built.
+Why build it, instead of just fixing each path. Most of these paths are misconfigurations, not unknown vulnerabilities, and a setting you fix by hand drifts back over time, as people leave, machines are rebuilt and exceptions are granted. The levels remove the cause, not the symptom. One structure closes several paths at once (administrators on ordinary PCs, reused local passwords, a normal user who is administrator of a server), it holds even when the staff change, and it limits the damage of any single stolen account to one level. That is why it is worth the project, rather than a list of one-off fixes that keeps growing.
 
 The steps below build this without blocking anyone at first. They create the places and the accounts, then the rules that keep the levels apart. The rules are created but not yet applied, and the sign-in restriction is in audit mode, which only writes events. You turn the enforcement on later, once the events show that nothing important would break.
 
@@ -51,7 +51,7 @@ This is a project for the domain owner, not a single command to run during an au
    New-ADGroup -Name 'Level2-Admins' -GroupScope Global -Path "OU=Accounts,OU=Workstation,OU=Admin,$d"
    ```
 
-3. **Prepare the policies that refuse the higher level.** On PCs, refuse the domain administrators and Level1-Admins. On servers, refuse the domain administrators and Level2-Admins. Set the five "Deny" rights in User Rights Assignment, as in path 5.
+3. **Prepare the policies that refuse the higher level.** This is the step that actually keeps the levels apart. It stops a higher-level account from signing in to a lower-level machine, so its password is never left on that machine for an attacker to steal. On PCs, refuse the domain administrators and Level1-Admins. On servers, refuse the domain administrators and Level2-Admins. Set the five "Deny" rights in User Rights Assignment, as in path 5.
 
    ```powershell
    New-GPO -Name 'Servers - refuse other levels'
