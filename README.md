@@ -78,6 +78,16 @@ There are 27 Sigma rules. Each one was run on public recordings of real attacks,
 
 A test like this does not measure false alerts. Try each rule on your own logs first.
 
+## Related work
+
+Active Directory hardening is well-covered ground, and this repo stands beside good existing work rather than replacing it:
+
+- [HardenAD](https://github.com/LoicVeirman/HardenAD): CIS-benchmark hardening with remediation scripts and reporting.
+- [AD-Hardening-Playbook](https://github.com/pslorenz/AD-Hardening-Playbook): a misconfiguration catalogue with a per-finding template close to the one used here.
+- [Detecting and mitigating Active Directory compromises](https://www.cyber.gov.au/resources-business-and-government/maintaining-devices-and-systems/system-hardening-and-administration/system-hardening/detecting-and-mitigating-active-directory-compromises): the joint agency guidance this guide builds on.
+
+What Close the Path adds on top: a target architecture and a threat model, Sigma rules tested on public attack recordings, and a named owner (who decides) for each change.
+
 ## Related
 
 For the detection side in more depth, starting with discovery: [AD-Detection-Engineering](https://github.com/hvb-xx7/AD-Detection-Engineering).
