@@ -46,6 +46,11 @@ Logs needed: Audit "Security Group Management" on workstations and servers. With
 | --- | --- | :-: |
 | [Member Added To The Local Administrators Group](rules/member-added-to-local-administrators.yml) | medium | 5 |
 
+**What you need to see it**
+
+- **Already there:** Security Group Management (4732) is on by default; a change to a local group is written on the machine itself.
+- **Turn on:** Forward the workstation logs, or a local-group change never reaches your SIEM.
+
 **What you will not see:** A user added and removed between two collections if the machine never sends its logs.
 
 ## References

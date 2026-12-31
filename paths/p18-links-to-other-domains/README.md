@@ -60,6 +60,11 @@ Logs needed: Audit "Authentication Policy Change" and "User Account Management" 
 | [SID History Added To An Account](rules/old-identity-added-to-account.yml) | high | 1 |
 | [SQL Server Command Shell Setting Changed](rules/sql-command-shell-changed.yml) | medium | 3 |
 
+**What you need to see it**
+
+- **Already there:** SQL Server writes event 15457 in the Application log, when SQL logging is on.
+- **Turn on:** Authentication Policy Change and User Account Management on domain controllers.
+
 **What you will not see:** The use of an existing link by an attacker who already controls the other side. The two domains of the same forest have no real border between them: the forest is the border.
 
 ## References

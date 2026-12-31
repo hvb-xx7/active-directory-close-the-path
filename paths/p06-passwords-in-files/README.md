@@ -46,6 +46,12 @@ Logs needed: Audit "Process Creation" with the command line, or Sysmon event 1.
 | --- | --- | :-: |
 | [Command Line Search For Passwords In Group Policy Files](rules/search-for-policy-passwords.yml) | high | 1 |
 
+**What you need to see it**
+
+- **Already there:** Nothing. The command line of a process is not logged by default.
+- **Turn on:** Process Creation (4688) with the command line included, in Group Policy.
+- **Install:** Or install Sysmon (event 1), which records the same thing.
+
 **What you will not see:** Someone opening the file directly, or searching from a machine you do not control. A better trap is to leave a fake password of a decoy account in a script, and to alert when this account tries to log on.
 
 ## References

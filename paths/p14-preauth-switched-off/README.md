@@ -50,6 +50,11 @@ Logs needed: Audit "Kerberos Authentication Service" and "User Account Managemen
 | [Kerberos Pre-Authentication Disabled On An Account](rules/preauthentication-disabled-on-account.yml) | high | 1 |
 | [Kerberos Ticket Issued Without Pre-Authentication](rules/ticket-without-preauthentication.yml) | high | 5 |
 
+**What you need to see it**
+
+- **Already there:** Kerberos Authentication Service (4768) and User Account Management are on by default on domain controllers.
+- Nothing else to turn on or install.
+
 **What you will not see:** Nothing important if both events are collected from all domain controllers. A missing domain controller is the usual gap.
 
 ## References

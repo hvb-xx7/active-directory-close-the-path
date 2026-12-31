@@ -41,6 +41,11 @@ These steps change the domain. They are for the domain owner to make, in a lab f
 
 ## 4. The detection
 
+**What you need to see it**
+
+- **Already there:** On the cloud side the Entra sign-in and audit logs record this; on the domain side the rules from paths 5 and 17 help.
+- Nothing else to turn on or install.
+
 **What you will not see:** I found no public recording to test a rule for this path, so I publish none. Two rules from other paths help: a domain administrator outside his level (path 5), and a copy of passwords from an unexpected account (path 17). For the cloud side, use the sign-in and audit logs of Entra.
 
 ## References

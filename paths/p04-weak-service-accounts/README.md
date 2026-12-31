@@ -72,6 +72,11 @@ Logs needed: Audit "Kerberos Service Ticket Operations" and "Directory Service C
 | [Kerberos Service Ticket Issued With RC4](rules/service-ticket-with-rc4.yml) | high | 2 |
 | [Service Principal Name Added To A User Account](rules/spn-added-to-user-account.yml) | medium | 2 |
 
+**What you need to see it**
+
+- **Already there:** Kerberos Service Ticket Operations (4769) is on by default on domain controllers.
+- **Turn on:** Directory Service Changes (5136) to catch an SPN being added, plus an audit entry on the user objects.
+
 **What you will not see:** Requests made with AES, which look like normal traffic. AES makes guessing slower but does not save a weak password. A decoy service account that nobody uses covers this gap well: any ticket for it is an alert.
 
 ## References

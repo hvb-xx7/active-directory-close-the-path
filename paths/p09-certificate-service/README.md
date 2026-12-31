@@ -50,6 +50,11 @@ Logs needed: Audit "Certification Services" on the certificate server, and turn 
 | [Certificate Refused Or Weakly Linked To An Account](rules/certificate-not-linked-to-account.yml) | medium | 1 |
 | [Certificate Requested With A Name Chosen By The Requester](rules/certificate-requested-with-chosen-name.yml) | high | 2 |
 
+**What you need to see it**
+
+- **Already there:** Event 39 in the System log of domain controllers is written without any setting.
+- **Turn on:** Certification Services auditing, and the certificate authority's own audit options in its properties.
+
 **What you will not see:** A certificate stolen from a machine and used later. In the investigation, list the certificates issued to the account and revoke them, because changing the password is not enough.
 
 ## References

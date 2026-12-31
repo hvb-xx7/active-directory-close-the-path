@@ -51,6 +51,11 @@ Logs needed: Audit "Computer Account Management" on domain controllers.
 | --- | --- | :-: |
 | [Computer Account Created With The Default User Quota](rules/computer-created-with-user-quota.yml) | medium | 1 |
 
+**What you need to see it**
+
+- **Already there:** Computer Account Management (4741) is on by default on domain controllers.
+- Nothing else to turn on or install.
+
 **What you will not see:** A computer created by an account that has a delegated permission. Review the members of this group every quarter.
 
 ## References

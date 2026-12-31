@@ -68,6 +68,12 @@ Logs needed: Audit "Logon" on workstations and servers. The second rule needs Sy
 | [Built-in Administrator Account Used Over The Network With NTLM](rules/builtin-admin-used-over-network.yml) | medium | 6 |
 | [Remote Restriction Of Local Administrators Removed](rules/local-admins-allowed-remotely.yml) | high | 1 |
 
+**What you need to see it**
+
+- **Already there:** Logon events (4624) are on by default on workstations and servers.
+- **Turn on:** Forward the workstation and server logs to your SIEM, or these events stay only on the machine.
+- **Install:** The second rule (a local account used over the network, seen with Sysmon) needs Sysmon on the endpoints.
+
 **What you will not see:** A local account with another name, used over the network. LAPS makes this much less useful for the attacker, but the rule only looks at the built-in account.
 
 ## References

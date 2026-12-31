@@ -54,6 +54,11 @@ Logs needed: Audit "User Account Management" on domain controllers.
 | --- | --- | :-: |
 | [Recovery Password Of A Domain Controller Changed](rules/dsrm-password-changed.yml) | high | 2 |
 
+**What you need to see it**
+
+- **Already there:** User Account Management (4722, 4738) is on by default on domain controllers.
+- Nothing else to turn on or install.
+
 **What you will not see:** The use of a new vulnerability, by definition. This is why fewer services and fast updates count more than a rule here.
 
 ## References

@@ -52,6 +52,11 @@ Logs needed: Audit "Computer Account Management", "User Account Management" and 
 | [Delegation Added To An Account](rules/delegation-settings-changed.yml) | medium | 15 |
 | [Unconstrained Delegation Enabled On A Computer](rules/unconstrained-delegation-enabled.yml) | high | 1 |
 
+**What you need to see it**
+
+- **Already there:** Computer and User Account Management are on by default on domain controllers.
+- **Turn on:** Directory Service Changes (5136), plus an audit entry on the computer objects, to catch the delegation attribute being written.
+
 **What you will not see:** The abuse of a delegation that already exists. It looks like normal Kerberos traffic, so remove the ones you do not need instead of watching them.
 
 ## References

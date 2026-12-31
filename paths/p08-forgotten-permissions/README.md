@@ -46,6 +46,11 @@ Logs needed: Audit "Directory Service Changes" on domain controllers. Event 5136
 | --- | --- | :-: |
 | [Permissions Changed On A Sensitive Active Directory Object](rules/sensitive-permissions-changed.yml) | high | 13 |
 
+**What you need to see it**
+
+- **Already there:** Nothing specific by default.
+- **Turn on:** Directory Service Changes (5136), plus an audit entry on AdminSDHolder and the objects you care about.
+
 **What you will not see:** A permission given on a single user or computer. The volume is too high to alert on all of them. A tool such as BloodHound, used by the defender, shows these paths well.
 
 ## References

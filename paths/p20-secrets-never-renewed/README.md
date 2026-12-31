@@ -46,6 +46,11 @@ These steps change the domain. They are for the domain owner to make, in a lab f
 
 ## 4. The detection
 
+**What you need to see it**
+
+- **Already there:** Nothing you can trust. A forged ticket looks like a real one.
+- **Install:** A dedicated product such as Defender for Identity looks for it; the regular key change limits how long a stolen copy can be used.
+
 **What you will not see:** A forged ticket looks like a real one, and I have no simple rule that I trust, so I publish none. Products such as Defender for Identity look for it. The regular change of the secret limits how long a stolen copy can be used.
 
 ## References

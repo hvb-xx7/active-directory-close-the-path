@@ -50,6 +50,12 @@ Logs needed: Audit "Process Creation" with the command line, on domain controlle
 | [Backups Or Shadow Copies Deleted](rules/backups-deleted.yml) | high | 7 |
 | [Copy Of The Domain Database Created](rules/domain-database-copied.yml) | high | 3 |
 
+**What you need to see it**
+
+- **Already there:** Nothing. The command line is not logged by default.
+- **Turn on:** Process Creation (4688) with the command line, on domain controllers and backup servers.
+- **Install:** Or install Sysmon (event 1).
+
 **What you will not see:** A copy made from the virtualisation platform or directly from the storage. Protect these consoles as domain level systems and send their logs to your platform.
 
 ## References

@@ -46,6 +46,11 @@ Logs needed: Audit "Directory Service Access" on domain controllers. Add your sy
 | --- | --- | :-: |
 | [Domain Passwords Requested By An Account That Is Not A Domain Controller](rules/passwords-copied-by-non-dc.yml) | high | 5 |
 
+**What you need to see it**
+
+- **Already there:** The Directory Service Access subcategory is on by default on domain controllers.
+- **Turn on:** An audit entry on the domain object for the replication rights, so a password copy (event 4662) is recorded. A network sensor helps tell a stolen sync account from a real domain controller.
+
 **What you will not see:** The same request made from a real domain controller account that was stolen. Only the source address betrays it, and it needs a network sensor or a dedicated product.
 
 ## References

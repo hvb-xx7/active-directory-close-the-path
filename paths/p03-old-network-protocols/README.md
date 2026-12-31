@@ -46,6 +46,11 @@ These steps change the domain. They are for the domain owner to make, in a lab f
 
 ## 4. The detection
 
+**What you need to see it**
+
+- **Already there:** Nothing. Windows does not log the fake answer.
+- **Install:** A network sensor such as Zeek or Suricata, to see the LLMNR and NetBIOS traffic on UDP 5355 and 137.
+
 **What you will not see:** The fake answer itself. Windows does not log it, so I publish no rule for this path. A network sensor can see it. This is a good example of a path where the design has to do the work, because the detection will not.
 
 ## References

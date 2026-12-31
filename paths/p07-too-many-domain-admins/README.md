@@ -52,6 +52,11 @@ Logs needed: Audit "Security Group Management" on domain controllers.
 | --- | --- | :-: |
 | [Member Added To A Powerful Group](rules/member-added-to-powerful-group.yml) | high | 7 |
 
+**What you need to see it**
+
+- **Already there:** Security Group Management (4728, 4732) is on by default on domain controllers.
+- Nothing else to turn on or install.
+
 **What you will not see:** A person who has the same power without being in any group. This is the subject of paths 8, 9, 16 and 17. The recordings used for the test contain Backup Operators, DnsAdmins and Exchange groups, but no change of Domain Admins. The rule treats them in the same way.
 
 ## References

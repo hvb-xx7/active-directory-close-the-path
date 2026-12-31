@@ -54,6 +54,11 @@ Logs needed: Audit "Audit Policy Change" on all servers. Events 1102 and 4719 ar
 | [Audit Policy Reduced](rules/audit-policy-reduced.yml) | high | 30 |
 | [Security Log Cleared](rules/security-log-cleared.yml) | high | 69 |
 
+**What you need to see it**
+
+- **Already there:** Event 1102 (log cleared) and 4719 (audit policy changed) are in the Security log without any setting.
+- **Turn on:** Forward these from all servers.
+
 **What you will not see:** An agent that stops sending without any other sign. Add an alert when a domain controller has been silent for 15 minutes.
 
 ## References

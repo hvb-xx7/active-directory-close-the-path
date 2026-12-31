@@ -63,6 +63,11 @@ Logs needed: Audit "Kerberos Authentication Service" on domain controllers.
 | --- | --- | :-: |
 | [Password Spraying Against Many Accounts With Kerberos](rules/kerberos-password-spraying.yml) | high | 70 |
 
+**What you need to see it**
+
+- **Already there:** Kerberos Authentication Service (4768) is on by default on domain controllers.
+- Nothing else to turn on or install.
+
 **What you will not see:** Attempts by NTLM (events 4625 and 4776), attempts on your cloud accounts, and an attacker who tries one account per hour. The first two need their own rules. The last one is the reason why the second factor comes first.
 
 ## References

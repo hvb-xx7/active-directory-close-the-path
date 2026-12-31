@@ -70,6 +70,11 @@ Logs needed: Audit "Logon" on workstations and servers. Event 4672 on the same m
 | [Domain Administrator Logged On Outside Tier 0](rules/tier0-admin-logon-outside-tier0.yml) | high | 1 |
 | [WDigest Password Storage Enabled In The Registry](rules/wdigest-password-storage-enabled.yml) | high | 1 |
 
+**What you need to see it**
+
+- **Already there:** Logon (4624) and 4672 are on by default.
+- **Turn on:** Forward the workstation and server logs, so a domain admin logging on to an ordinary PC reaches your SIEM.
+
 **What you will not see:** Remote administration that uses only a network logon (type 3), which is too common to alert on by itself. The deny policy covers it.
 
 ## References
