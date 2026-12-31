@@ -21,7 +21,15 @@ The numbers are the paths of this repo. The logs, the offline backup and the clo
 
 ## Build it
 
-These commands create the structure without blocking anybody. The policies are created but not linked, and the silo is in audit mode. Run them in a lab first, then with someone who knows your domain.
+The levels, also called the tier model, split administration into three levels by how much harm a stolen account can do. The domain level runs the domain controllers and the directory itself, which is the most powerful. The server level runs the application and database servers. The workstation level is the ordinary PCs. Each level gets its own accounts and its own machines.
+
+The rule is simple. An account of one level signs in only to the machines of that level. A domain administrator never signs in to an ordinary PC, and a normal user is never an administrator of a server. This is what stops the attack in this guide. A password stolen on a PC is useless on a server or a domain controller, so the attacker cannot climb from one computer up to the domain.
+
+This is the design the whole guide points to. Fixing one setting closes one path, but the misconfiguration often comes back. Building the levels closes several paths at once and keeps them closed, because the separation is now part of how the domain is built.
+
+The steps below build this without blocking anyone at first. They create the places and the accounts, then the rules that keep the levels apart. The rules are created but not yet applied, and the sign-in restriction is in audit mode, which only writes events. You turn the enforcement on later, once the events show that nothing important would break.
+
+This is a project for the domain owner, not a single command to run during an audit. Build it in a lab first, then with someone who knows your domain.
 
 1. **Create a place for each level.** Block the inheritance of policies on the Admin OU, so that a policy made for users cannot change it. Then link to it the security policies that these machines need.
 
