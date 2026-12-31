@@ -24,6 +24,15 @@ python3 tools/test_rules.py recordings
 
 The last result is in [results.txt](results.txt).
 
+## Testing for false positives
+
+Matching an attack recording is only half the work. Before you turn a rule into an alert, run it against activity with no attack in it, to see what it flags by mistake:
+
+- your own logs, at least 30 days, are the best source;
+- public benign collections, such as the normal datasets in the OTRF Security Datasets.
+
+Keep a rule only if it stays quiet on normal activity as well as firing on the attack.
+
 ## What it proves, and what it does not
 
 It proves that the rule finds the attack in these recordings. It does not tell you how many false alerts you will have, because the recordings contain no normal activity from your company.

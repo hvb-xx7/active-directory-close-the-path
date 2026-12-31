@@ -70,7 +70,7 @@ def main(folder):
     db = sqlite3.connect(":memory:")
     db.execute("CREATE TABLE ev (" + ",".join(f'"{c}" TEXT' for c in cols) + ")")
     db.executemany("INSERT INTO ev VALUES (" + ",".join("?" * len(cols)) + ")", [[e.get(c) for c in cols] for e in events])
-    print(f"{len(events)} different events loaded\n")
+    print(f"{len(events)} unique events loaded (after de-duplication)\n")
     failed = 0
     for r in rules:
         d = docs[r][0]; ls = d["logsource"]
