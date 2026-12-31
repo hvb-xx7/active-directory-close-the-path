@@ -2,9 +2,9 @@
 
 ## 1. The attack
 
-> In the threat model, this path protects the domain signing key (krbtgt).
+> In the threat model, this path protects the key behind every Kerberos ticket (krbtgt).
 
-**What the threat actor wants.** The account krbtgt signs all the tickets of the domain. If its secret was copied once, the attacker can create tickets for any user, for as long as the secret stays the same. In many domains, it has not changed since the installation.
+**What the threat actor wants.** Every Kerberos ticket in the domain is secured with the key of the account krbtgt. If its secret was copied once, the attacker can create tickets for any user, for as long as the secret stays the same. In many domains, it has not changed since the installation.
 
 ATT&CK: [T1558.001 Golden Ticket](https://attack.mitre.org/techniques/T1558/001/)
 
