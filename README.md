@@ -16,19 +16,22 @@ I built it from my notes for CRTP and CRTE, read again from the side of the defe
 
 Work only on a domain you are responsible for, and test in a lab before.
 
+Each path has two phases: an **audit** that only reads, and a **remediation** that changes the domain. The suggested way to work is to run all the audits first and collect the findings, then do the remediation as a planned change for the domain owner, in a lab first.
+
 ## It is mostly configuration
 
 Nineteen of the 20 paths are a setting, a right or a habit. Only one depends on a missing update. So the repo starts with the [design](design/): which architecture to choose (levels, red forest, access planes) and how to build it, so that the misconfiguration does not come back.
 
 ![The target design](images/target.png)
 
-## The three sides of every path
+## How each path is organised
 
-Each path is explained from three sides, because a company needs all of them:
+Each path is shown in four parts, with the audit before the changes on purpose:
 
 1. **The attack** - what a threat actor wants here, and the technique they use (with the MITRE ATT&CK link). No attack commands.
-2. **The defence by design** - how to check it, how to close it, and how to build the domain so it cannot come back. This is where threat modeling fits.
-3. **The detection** - the logs and a tested Sigma rule, so your SOC sees an attempt.
+2. **The audit (read-only)** - a check that tells you if you are exposed. It changes nothing and is safe on a live domain.
+3. **The remediation (changes)** - the steps that close it, for the domain owner to make, in a lab first.
+4. **The detection** - the logs and a tested Sigma rule, so your SOC sees an attempt.
 
 ## The threat model
 
@@ -68,7 +71,7 @@ Start from what you protect (the domain controllers, the directory and its signi
 | 19 | [The link with the cloud is badly protected](paths/p19-link-with-the-cloud/) |  | 0 |
 | 20 | [The most sensitive secret of the domain is never renewed](paths/p20-secrets-never-renewed/) |  | 0 |
 
-Each folder is in three parts: the attack, the defence by design, and the detection.
+Each folder is in four parts: the attack, the audit (read-only), the remediation (changes), and the detection.
 
 ![Map of the 20 paths](images/map.png)
 
