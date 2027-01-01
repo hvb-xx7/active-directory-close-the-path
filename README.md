@@ -100,6 +100,12 @@ There are 27 Sigma rules. Each one was run against more than 1,600 public record
 
 A test like this does not measure false alerts. Try each rule on your own logs first.
 
+## Where the content comes from
+
+- **The detections** were checked on more than 1,600 public recordings of real attacks. All 27 rules fired on the technique they target, and you can repeat the test yourself.
+- **The attacks, the checks and the fixes** come from Microsoft, MITRE and CISA documentation, and from my CRTP and CRTE notes.
+- **Next:** results from my own lab, added path by path.
+
 ## Related work
 
 Active Directory hardening is well-covered ground, and this repo stands beside good existing work rather than replacing it:
